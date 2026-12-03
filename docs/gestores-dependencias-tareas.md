@@ -98,6 +98,15 @@ Como el tiempo utilizado con Just era menor que sin utilizarlo h erepetido la pr
 -[Segunda comparación](capturas/just-comparacion2.png): las diez ejecuciones sin gestor tardan 0,442 s y con Just tardan 0,504 s.
 En la segunda prueba Just añade 6,2 ms por ejecución. La diferencia entre las dos pruebas no permite determinar con precisión el tiempo adicional que introduce la herramienta.
 
+#### Poe the Poet
+Poe the Poet permite definir las tearas dentro de pyproject.toml, me interesa porque podría aprovechar el mismo fichero que utlizaré para gestionar las dependencias. 
+Sigiendo su [documentación oficial](https://poethepoet.natn.io/installation.html) he utilizado el siguiente comando para instalarlo:
+uv tool install poethepoet
+He utilizado la opción executor = "simple" para ejecutar directamente el comando de Python sin preparar otro entorno.
+-[Instalación](capturas/poe-instalacion.png): 1,200 s. Versión 0.49.0.
+-[Comparación](capturas/poe-comparacion.png): las diez ejecuciones sin gestor tardan 0,441 s y con Poe tardan 1,346 s.
+Poe añade como 90,5 s en cada comprobación.
+
 
 ### Cómo realizo las pruebas
 Para cada gestor de tareas realizo una instalación en un contenedor nuevo. espués ejecuto diez veces la tarea check y calculo la media. Comparo este resultado con el tiempo que tarda la comprobación sin utilizar el gestor, dentro del mismo contenedor.
