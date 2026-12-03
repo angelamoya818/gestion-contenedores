@@ -88,6 +88,17 @@ Como en esta primera prueba el tiempo obtenido era menor que el de la ejecución
 Make añade aproximadamente 6,6 ms a cada comprobación.
 [Captura de la comprobación](capturas/make-comparacion.png).
 
+#### Just
+Just es una herramienta pensada paar ejecutar tereas que se definen en un fichero llamado justfile. 
+Para instalarlo he utilizado el comando que aparece en su [documentación oficial](https://just.systems/man/en/pre-built-binaries.html):
+curl --proto '=https' --tlsv1.2 -sSf https://just.systems/install.sh | bash -s -- --to /usr/local/bin
+-[Instalación](capturas/just-instalacion.png): 2,327 s. Versión 1.59.0.
+-[Primera comparación](capturas/just-comparacion.png): Primera comparación: las diez ejecuciones sin gestor tardan 0,601 s y con Just tardan 0,489 s.
+Como el tiempo utilizado con Just era menor que sin utilizarlo h erepetido la prueba cambiando el orden de ejecución.
+-[Segunda comparación](capturas/just-comparacion2.png): las diez ejecuciones sin gestor tardan 0,442 s y con Just tardan 0,504 s.
+En la segunda prueba Just añade 6,2 ms por ejecución. La diferencia entre las dos pruebas no permite determinar con precisión el tiempo adicional que introduce la herramienta.
+
+
 ### Cómo realizo las pruebas
 Para cada gestor de tareas realizo una instalación en un contenedor nuevo. espués ejecuto diez veces la tarea check y calculo la media. Comparo este resultado con el tiempo que tarda la comprobación sin utilizar el gestor, dentro del mismo contenedor.
 
