@@ -115,6 +115,14 @@ uv tool install taskipy
 -[Comparación](capturas/taskipy-comparacion.png): las diez ejecuciones sin gestor tardan 0,744 s y con Taskipy tardan 1,670 s.
 Taskipy añade 92,6 ms a cada comprobación. 
 
+#### Duty
+Duty me resulta interesante porque permite definir las tareas directamente en Python dentro de un fixhero llamado duties.py.
+Siguendo la [documentación oficial](https://pawamoy.github.io/duty/#installation), lo he instalado utilizando uv:
+uv tool install duty
+-[Instalación](capturas/duty-instalacion.png): 1,466 s. Versión 1.10.1.
+-[Comparación](capturas/duty-comparacion.png): las diez ejecuciones sin gestor tardan 0,642 s y con Duty tardan 1,958 s.
+Duty añade aproximadamente 131,6 ms a cada comprobación. Al igual que en Poe y Taskipy no he incluido la instalación de uv en el tiempo. 
+
 ### Cómo realizo las pruebas
 Para cada gestor de tareas realizo una instalación en un contenedor nuevo. espués ejecuto diez veces la tarea check y calculo la media. Comparo este resultado con el tiempo que tarda la comprobación sin utilizar el gestor, dentro del mismo contenedor.
 
