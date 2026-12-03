@@ -32,3 +32,25 @@ La planificación se ha realizado a partir de los usuarios del proyecto, sus nec
 
 ## Configuración del repositorio 
 - [Configuración del entorno](docs/configuracion/configuracion.md)
+
+## Automatización del proyecto
+
+Para gestionar las dependencias utilizo [uv](https://docs.astral.sh/uv/) y para ejecutar las tareas utilizo [Poe the Poet](https://poethepoet.natn.io/).
+
+Para instalar las herramientas:
+
+curl -LsSf https://astral.sh/uv/install.sh | sh
+export PATH="$HOME/.local/bin:$PATH"
+uv tool install poethepoet==0.49.0
+
+
+Para preparar el entorno e instalar las dependencias:
+
+poe install
+
+Para comprobar la sintaxis de los ficheros Python:
+
+poe check
+
+
+La elección de las herramientas está explicada en el [documento de automatización](docs/automatizacion.md).
