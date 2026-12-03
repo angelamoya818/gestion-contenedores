@@ -107,6 +107,13 @@ He utilizado la opción executor = "simple" para ejecutar directamente el comand
 -[Comparación](capturas/poe-comparacion.png): las diez ejecuciones sin gestor tardan 0,441 s y con Poe tardan 1,346 s.
 Poe añade como 90,5 s en cada comprobación.
 
+#### Taskipy
+Taskipy permite definir tareas dentro de pyproject.toml al igual que Poe the Poet. 
+Para instalarlo he utilizado uv, que es el gestor que he elegido para mi proyecto:
+uv tool install taskipy
+-[Instalación](capturas/taskipy-instalacion.png): 1,862 s. Versión 1.14.1.
+-[Comparación](capturas/taskipy-comparacion.png): las diez ejecuciones sin gestor tardan 0,744 s y con Taskipy tardan 1,670 s.
+Taskipy añade 92,6 ms a cada comprobación. 
 
 ### Cómo realizo las pruebas
 Para cada gestor de tareas realizo una instalación en un contenedor nuevo. espués ejecuto diez veces la tarea check y calculo la media. Comparo este resultado con el tiempo que tarda la comprobación sin utilizar el gestor, dentro del mismo contenedor.
