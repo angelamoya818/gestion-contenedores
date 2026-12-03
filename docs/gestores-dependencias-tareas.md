@@ -74,9 +74,22 @@ Para comparar los tiempos de ejecución primero mediré lo que tarda la comproba
 ### Medición sin gestor de tareas
 Antes de probar herraminetas, quiero saber cuánto tarda Python en comprobar la sintaxis directamente. 
 Para ello he usado py_compile sobre el fichero dataclasses.py. Utilizaré este fichero en todas las pruebas para poder comparar los tiempos en las mismas condiciones. Realizo 10 ejecuciones en un contenedor Python 3.14.1o. El tiempo total obtenido es de 0,808 por lo que cada comprbación tarda 80,8 ms.
-- [Captura medición ](capturas/check-sin-gestor.png)
+- [Captura medición](capturas/check-sin-gestor.png)
 
 ### Alternativas
+#### GNU Make
+GNU Make permite definir las tareas en un fichero Makefile. Como no estaba instalado en la imagen Docker que utilizo, lo intslae mediante el [paquete de Debian](https://packages.debian.org/stable/make?pow_referer=):
+apt-get update && apt-get install -y make
+- [Instalación](capturas/make-instalacion.png): 6,805 s. Versión 4.4.1.
+- [Ejecución de check](capturas/make-check.png): las diez ejecuciones tardan 0,729 s.
+Como en esta primera prueba el tiempo obtenido era menor que el de la ejecución sin gestor, he repetido ambas mediciones dentro del mismo contenedor.
+- Sin gestor: 0,691 s en total, con una media de 69,1 ms.
+- Con Make: 0,757 s en total, co n una media de 75,7 ms.
+Make añade aproximadamente 6,6 ms a cada comprobación.
+[Captura de la comprobación](capturas/make-comparacion.png).
+
+### Cómo realizo las pruebas
+Para cada gestor de tareas realizo una instalación en un contenedor nuevo. espués ejecuto diez veces la tarea check y calculo la media. Comparo este resultado con el tiempo que tarda la comprobación sin utilizar el gestor, dentro del mismo contenedor.
 
 ### Mediciones
 
