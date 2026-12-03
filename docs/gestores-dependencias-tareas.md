@@ -105,7 +105,7 @@ uv tool install poethepoet
 He utilizado la opción executor = "simple" para ejecutar directamente el comando de Python sin preparar otro entorno.
 -[Instalación](capturas/poe-instalacion.png): 1,200 s. Versión 0.49.0.
 -[Comparación](capturas/poe-comparacion.png): las diez ejecuciones sin gestor tardan 0,441 s y con Poe tardan 1,346 s.
-Poe añade como 90,5 s en cada comprobación.
+Poe añade como 90,5 ms en cada comprobación.
 
 #### Taskipy
 Taskipy permite definir tareas dentro de pyproject.toml al igual que Poe the Poet. 
@@ -126,6 +126,7 @@ Duty añade aproximadamente 131,6 ms a cada comprobación. Al igual que en Poe y
 ### Cómo realizo las pruebas
 Para cada gestor de tareas realizo una instalación en un contenedor nuevo. espués ejecuto diez veces la tarea check y calculo la media. Comparo este resultado con el tiempo que tarda la comprobación sin utilizar el gestor, dentro del mismo contenedor.
 
-### Mediciones
-
 ### Elección
+He elegido Poe the Poet porque es el gestor de tareas que menos tiempo ha tardado en instalarse teniendo uv disponible con 1,200 s.
+Aunque Make y Just tardan menos en ejecutar check, Poe me permite aprovechar el fichero pyproject.toml que utilizaré para gestionar las dependencias.
+Me interesa reducir el tiempo de preparación de los futuros contenedores y tener las dependencias y las tareas definidas en un mismo fichero.
