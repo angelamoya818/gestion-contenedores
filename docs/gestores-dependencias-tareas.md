@@ -71,6 +71,11 @@ Para comprobar que la sintaxis de mi código es correcta hay que ejecutar los co
 Como ya he decidido uv como gestor de dependencias tambien me interesa estudiar herramientas que permitan aprovechar el fichero pyproject.toml para definir tareas. 
 Para comparar los tiempos de ejecución primero mediré lo que tarda la comprobación de sintaxis sin utilizar ningún gestor de tareas.
 
+### Medición sin gestor de tareas
+Antes de probar herraminetas, quiero saber cuánto tarda Python en comprobar la sintaxis directamente. 
+Para ello he usado py_compile sobre el fichero dataclasses.py. Utilizaré este fichero en todas las pruebas para poder comparar los tiempos en las mismas condiciones. Realizo 10 ejecuciones en un contenedor Python 3.14.1o. El tiempo total obtenido es de 0,808 por lo que cada comprbación tarda 80,8 ms.
+- [Captura medición ](capturas/check-sin-gestor.png)
+
 ### Alternativas
 
 ### Mediciones
