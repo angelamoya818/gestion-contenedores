@@ -54,3 +54,7 @@ poe check
 
 
 La elección de las herramientas está explicada en el [documento de automatización](docs/automatizacion.md).
+
+## Ejecución de los tests unitarios
+Para comprobar el funcionamiento de la lógica implementada:
+poe test

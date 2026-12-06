@@ -10,3 +10,4 @@ executor = "simple"
 [tool.poe.tasks]
 install = "uv sync --locked"
 check = { shell = "uv run --no-sync python -m py_compile gestion_contenedores/*.py" }
+test = "uv run --no-sync python -m unittest discover -s tests -v"
