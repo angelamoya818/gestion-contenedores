@@ -146,3 +146,7 @@ Para comprobar que la tarea detecta errores, creo un fichero con un error de sin
 #### Comprobación tras eliminar el error
 Elimino el fichero con error de sintaxis y vuelvo a ejecutar poe check. Obtengo de nuevo un código de salida 0. 
 [Captura de la comprobación tras eliminar el error](capturas/check-final-recuperado.png)
+
+### Comprobación desde un entorno limpio
+Para verificar que las instrucciones del README son suficientes utilizo un contenedor nuevo. Descargo el repositorio e instalo las herramientas siguiendo las insrrucciones del README. Después ejecuto poe install y poe check, obteniendo un código de salida 0. De esta forma compruebo que puedo preparar el entorno y comprobar la sintaxis sin depender de la configuración de mi ordenador.
+[Comprobación desde un entorno limpio](capturas/comprobacion-entorno-limpio.png).
