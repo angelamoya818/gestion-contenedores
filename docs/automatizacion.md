@@ -130,3 +130,19 @@ Para cada gestor de tareas realizo una instalación en un contenedor nuevo. espu
 He elegido Poe the Poet porque es el gestor de tareas que menos tiempo ha tardado en instalarse teniendo uv disponible con 1,200 s.
 Aunque Make y Just tardan menos en ejecutar check, Poe me permite aprovechar el fichero pyproject.toml que utilizaré para gestionar las dependencias.
 Me interesa reducir el tiempo de preparación de los futuros contenedores y tener las dependencias y las tareas definidas en un mismo fichero.
+
+### Comprobación del funcionamiento de las tareas
+Una vez que tengo configurados uv y Poe the Poet, compruebo que la instalaciónde dependencias y comprobación de sintaxis funcionan correctamente.
+
+#### Comprobación con código correcto 
+Ejecuto poe install paar preparar el entorno y después compruebo la sintaxis mediantet poe check.
+Utilizo echo $? para conocer el código de salida. Obtengo un 0 por lo que ha terminado correctamente.
+[Captura de comprobación correcta](capturas/check-final-correcto.png)
+
+#### Comprobación con un error de sintaxis
+Para comprobar que la tarea detecta errores, creo un fichero con un error de sintaxis, al ejecutar poe check obtengo un SyntaxError y un código de salida 1 indicando que ha fallado.
+[Captura detección del error](capturas/check-final-error-sintaxis.png)
+
+#### Comprobación tras eliminar el error
+Elimino el fichero con error de sintaxis y vuelvo a ejecutar poe check. Obtengo de nuevo un código de salida 0. 
+[Captura de la comprobación tras eliminar el error](capturas/check-final-recuperado.png)
