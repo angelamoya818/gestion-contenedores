@@ -70,6 +70,7 @@ Para comprobar que la sintaxis de mi código es correcta hay que ejecutar los co
 - Tiempo que añade la herramienta al comprobar la sintaxis del código ya que esta comprobación se realizará cada vez que se hagan cambios.
 Como ya he decidido uv como gestor de dependencias tambien me interesa estudiar herramientas que permitan aprovechar el fichero pyproject.toml para definir tareas. 
 Para comparar los tiempos de ejecución primero mediré lo que tarda la comprobación de sintaxis sin utilizar ningún gestor de tareas.
+Para la elección del gestor de tareas voy a dar más importancia al tiempo de instalación y a la posibilidad de aprovechar el mismo fichero de configuración que al tiempo adicional de ejecución de check, siempre que este no suponga una demora significativa. Así reduzco el número de ficheros de configuración y facilito la preparación del entorno.
 
 ### Medición sin gestor de tareas
 Antes de probar herraminetas, quiero saber cuánto tarda Python en comprobar la sintaxis directamente. 
