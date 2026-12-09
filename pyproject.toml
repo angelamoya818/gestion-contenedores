@@ -1,0 +1,12 @@
+[project]
+name = "gestion-contenedores"
+version = "0.3.0"
+requires-python = "==3.14.*"
+dependencies = []
+
+[tool.poe]
+executor = "simple"
+
+[tool.poe.tasks]
+install = "uv sync --locked"
+check = { shell = "uv run --no-sync python -m py_compile gestion_contenedores/*.py" }
