@@ -22,7 +22,8 @@ En mi proyecto compruebo que:
 - uv está disponible.
 - uv lock --check valida el estado del fichero de bloqueo.
 - uv sync --locked prepara el entorno sin modificar las versiones fijadas.
-- uv run --no-sync python --version utiliza Python 3.14.10, que es la versión requerida por el proyecto.
+- uv run --no-sync python --version utiliza Python 3.14.10,
+  que cumple la versión 3.14 requerida por el proyecto.
 
 [Captura de comprobación con uv](capturas/uv-dependencias.png).
 
@@ -47,9 +48,14 @@ Permite declarar las dependencias en pyproject.toml, gestionar entornos y defini
 Permite declarar dependencias en pyproject.toml y guardar versiones en pixi.lock. También permite gestionar paquetes de otros lenguajes y ejecutar tareas.
 
 ### Elección gestor de paquetes y dependencias
-Tras revisar las alternativas, las herramientas que mejor encajan con mi proyecto son uv y PDM, porque ambas trabajan con pyproject.toml y permiten preparar el entorno utilizando la versión de Python que necesita el proyecto.
-Mi elección final es uv. La razón principal es que ya es la herramienta que estoy utilizando en el proyecto, genera el fichero uv.lock y permite preparar el entorno con uv sync --locked y ejecutar el Python del proyecto con uv run. Como actualmente el proyecto no tiene dependencias externas, no necesito cambiar a una herramienta más grande ni añadir complejidad innecesaria.
-Además, aunque PDM también podría servirme, uv resulta suficiente para la gestión de paquetes y dependencias en el estado actual del proyecto.
+Tras estudiar las alternativas uv y PDM me permiten trabajar
+con pyproject.toml, conservar las versiones de las dependencias
+y utilizar Python 3.14.
+En la comparación de la preparación del entorno que realizo
+más adelante uv ha tardado 0,059 s frente a los 1,341 s de PDM.
+Mantengo uv porque me permite gestionar también la versión de
+Python que necesita mi proyecto y preparar el entorno mediante
+una sola orden.
 
 ## Gestor de tareas
 Para comprobar que la sintaxis de mi código es correcta hay que ejecutar los comandos manualmente. Necesito poder realizar esta comprobación mediante una misma orden.
@@ -114,9 +120,14 @@ Estos tiempos son orientativos y no incluyen la instalación de
 las herramientas.
 
 ### Elección
-He elegido Poe the Poet porque es el gestor de tareas que menos tiempo ha tardado en instalarse teniendo uv disponible con 1,200 s.
-Aunque Make y Just tardan menos en ejecutar check, Poe me permite aprovechar el fichero pyproject.toml que utilizaré para gestionar las dependencias.
-Me interesa reducir el tiempo de preparación de los futuros contenedores y tener las dependencias y las tareas definidas en un mismo fichero.
+Mantengo Poe the Poet porque me permite definir las tareas en
+el mismo fichero pyproject.toml que utilizo para las dependencias.
+Aunque PDM permite gestionar las dependencias y las tareas con
+una sola herramienta, en las pruebas realizadas no he observado
+una ventaja relevante al comprobar la sintaxis.
+Como ya tengo configurado uv y he comprobado que funciona
+correctamente junto con Poe, prefiero mantener esta configuración
+sin tener que modificar la gestión de dependencias del proyecto.
 
 ### Comprobación del funcionamiento de las tareas
 Una vez que tengo configurados uv y Poe the Poet, compruebo que la instalaciónde dependencias y comprobación de sintaxis funcionan correctamente.
