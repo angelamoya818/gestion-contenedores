@@ -94,6 +94,25 @@ También he probado PDM sobre una copia de los fuentes de mi proyecto, definiend
 
 [Captura de la comprobación con PDM](capturas/pdm-comprobacion.png).
 
+### Comparación de la preparación del entorno
+
+Para comparar uv junto con Poe frente a PDM utilizo dos copias temporales de mi proyecto. Las herramientas y Python ya están
+instalados.
+
+| Comprobación | uv + Poe | PDM |
+| --- | --- | --- |
+| Preparación del entorno | 0,059 s | 1,341 s |
+| Comprobación de sintaxis | 0,393 s | 0,364 s |
+
+- [Prueba con uv y Poe](capturas/uv-poe-preparacion.png).
+- [Prueba con PDM](capturas/pdm-preparacion.png).
+
+Con uv la preparación del entorno ha tardado menos en esta prueba.
+Con PDM he incluido también la selección del intérprete de Python.
+En la comprobación de sintaxis la diferencia es de 29 ms.
+Estos tiempos son orientativos y no incluyen la instalación de
+las herramientas.
+
 ### Elección
 He elegido Poe the Poet porque es el gestor de tareas que menos tiempo ha tardado en instalarse teniendo uv disponible con 1,200 s.
 Aunque Make y Just tardan menos en ejecutar check, Poe me permite aprovechar el fichero pyproject.toml que utilizaré para gestionar las dependencias.
