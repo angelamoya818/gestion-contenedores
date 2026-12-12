@@ -10,3 +10,6 @@ class Flota:
     _contenedores: dict[str, Contenedor]
     _viajes: dict[str, Viaje]
     _pedidos: dict[str, Pedido]
+
+    def obtener_contenedor(self, identificador: str) -> Contenedor:
+        return self._contenedores[identificador]
