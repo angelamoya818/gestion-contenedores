@@ -55,66 +55,44 @@ Además, aunque PDM también podría servirme, uv resulta suficiente para la ges
 Para comprobar que la sintaxis de mi código es correcta hay que ejecutar los comandos manualmente. Necesito poder realizar esta comprobación mediante una misma orden.
 
 ### Criterios de elección
-- Tiempo de instalación de la herramienta, ya que más adelante tendré que preparar el proyecto en contenedores.
-- Tiempo que añade la herramienta al comprobar la sintaxis del código ya que esta comprobación se realizará cada vez que se hagan cambios.
-Como ya he decidido uv como gestor de dependencias tambien me interesa estudiar herramientas que permitan aprovechar el fichero pyproject.toml para definir tareas. 
-Para comparar los tiempos de ejecución primero mediré lo que tarda la comprobación de sintaxis sin utilizar ningún gestor de tareas.
-Para la elección del gestor de tareas voy a dar más importancia al tiempo de instalación y a la posibilidad de aprovechar el mismo fichero de configuración que al tiempo adicional de ejecución de check, siempre que este no suponga una demora significativa. Así reduzco el número de ficheros de configuración y facilito la preparación del entorno.
-
-### Medición sin gestor de tareas
-Antes de probar herraminetas, quiero saber cuánto tarda Python en comprobar la sintaxis directamente. 
-Para ello he usado py_compile sobre el fichero dataclasses.py. Utilizaré este fichero en todas las pruebas para poder comparar los tiempos en las mismas condiciones. Realizo 10 ejecuciones en un contenedor Python 3.14.1o. El tiempo total obtenido es de 0,808 por lo que cada comprbación tarda 80,8 ms.
-- [Captura medición](capturas/check-sin-gestor.png)
+- Tiempo que añade la herramienta al comprobar la sintaxis del código, ya que esta comprobación se realizará cada vez que se hagan cambios.
+- Necesidad de instalar herramientas adicionales.
+- Posibilidad de aprovechar el fichero pyproject.toml para definir las tareas.
+Para comparar los tiempos de ejecución utilizaré directamente los fuentes de mi proyecto desde WSL.
 
 ### Alternativas
+
 #### GNU Make
-GNU Make permite definir las tareas en un fichero Makefile. Como no estaba instalado en la imagen Docker que utilizo, lo intslae mediante el [paquete de Debian](https://packages.debian.org/stable/make?pow_referer=):
-apt-get update && apt-get install -y make
-- [Instalación](capturas/make-instalacion.png): 6,805 s. Versión 4.4.1.
-- [Ejecución de check](capturas/make-check.png): las diez ejecuciones tardan 0,729 s.
-Como en esta primera prueba el tiempo obtenido era menor que el de la ejecución sin gestor, he repetido ambas mediciones dentro del mismo contenedor.
-- Sin gestor: 0,691 s en total, con una media de 69,1 ms.
-- Con Make: 0,757 s en total, co n una media de 75,7 ms.
-Make añade aproximadamente 6,6 ms a cada comprobación.
-[Captura de la comprobación](capturas/make-comparacion.png).
+GNU Make permite definir las tareas en un fichero Makefile. En mi entorno de trabajo ya está instalado, por lo que no necesito instalar ninguna herramienta adicional.
 
 #### Just
-Just es una herramienta pensada paar ejecutar tereas que se definen en un fichero llamado justfile. 
-Para instalarlo he utilizado el comando que aparece en su [documentación oficial](https://just.systems/man/en/pre-built-binaries.html):
-curl --proto '=https' --tlsv1.2 -sSf https://just.systems/install.sh | bash -s -- --to /usr/local/bin
--[Instalación](capturas/just-instalacion.png): 2,327 s. Versión 1.59.0.
--[Primera comparación](capturas/just-comparacion.png): Primera comparación: las diez ejecuciones sin gestor tardan 0,601 s y con Just tardan 0,489 s.
-Como el tiempo utilizado con Just era menor que sin utilizarlo h erepetido la prueba cambiando el orden de ejecución.
--[Segunda comparación](capturas/just-comparacion2.png): las diez ejecuciones sin gestor tardan 0,442 s y con Just tardan 0,504 s.
-En la segunda prueba Just añade 6,2 ms por ejecución. La diferencia entre las dos pruebas no permite determinar con precisión el tiempo adicional que introduce la herramienta.
+Just es una herramienta pensada para ejecutar tareas que se definen en un fichero llamado justfile. Al igual que Make necesita un fichero adicional.
 
 #### Poe the Poet
-Poe the Poet permite definir las tearas dentro de pyproject.toml, me interesa porque podría aprovechar el mismo fichero que utlizaré para gestionar las dependencias. 
-Sigiendo su [documentación oficial](https://poethepoet.natn.io/installation.html) he utilizado el siguiente comando para instalarlo:
-uv tool install poethepoet
-He utilizado la opción executor = "simple" para ejecutar directamente el comando de Python sin preparar otro entorno.
--[Instalación](capturas/poe-instalacion.png): 1,200 s. Versión 0.49.0.
--[Comparación](capturas/poe-comparacion.png): las diez ejecuciones sin gestor tardan 0,441 s y con Poe tardan 1,346 s.
-Poe añade como 90,5 ms en cada comprobación.
+Poe the Poet permite definir las tareas dentro de pyproject.toml, me interesa porque podría aprovechar el mismo fichero que utilizo para gestionar las dependencias.
 
 #### Taskipy
-Taskipy permite definir tareas dentro de pyproject.toml al igual que Poe the Poet. 
-Para instalarlo he utilizado uv, que es el gestor que he elegido para mi proyecto:
-uv tool install taskipy
--[Instalación](capturas/taskipy-instalacion.png): 1,862 s. Versión 1.14.1.
--[Comparación](capturas/taskipy-comparacion.png): las diez ejecuciones sin gestor tardan 0,744 s y con Taskipy tardan 1,670 s.
-Taskipy añade 92,6 ms a cada comprobación. 
+Taskipy permite definir tareas dentro de pyproject.toml al igual que Poe the Poet.
 
 #### Duty
-Duty me resulta interesante porque permite definir las tareas directamente en Python dentro de un fixhero llamado duties.py.
-Siguendo la [documentación oficial](https://pawamoy.github.io/duty/#installation), lo he instalado utilizando uv:
-uv tool install duty
--[Instalación](capturas/duty-instalacion.png): 1,466 s. Versión 1.10.1.
--[Comparación](capturas/duty-comparacion.png): las diez ejecuciones sin gestor tardan 0,642 s y con Duty tardan 1,958 s.
-Duty añade aproximadamente 131,6 ms a cada comprobación. Al igual que en Poe y Taskipy no he incluido la instalación de uv en el tiempo. 
+Duty me resulta interesante porque permite definir las tareas directamente en Python dentro de un fichero llamado duties.py.
 
-### Cómo realizo las pruebas
-Para cada gestor de tareas realizo una instalación en un contenedor nuevo. espués ejecuto diez veces la tarea check y calculo la media. Comparo este resultado con el tiempo que tarda la comprobación sin utilizar el gestor, dentro del mismo contenedor.
+#### PDM
+PDM permite gestionar las dependencias y definir tareas dentro de pyproject.toml sin necesitar otro gestor.
+
+### Comprobación sobre los fuentes
+
+Para comparar Make y Poe utilizo Python 3.14.10 y compruebo la sintaxis de los fuentes de mi proyecto.
+- Sin gestor de tareas: 1,000 s.
+- Con Make: 0,434 s.
+- Con Poe: 0,394 s.
+
+[Captura de la comparación](capturas/comparacion-make-poe.png).
+
+Los tiempos obtenidos presentan variabilidad y no me permiten determinar qué herramienta es más rápida.
+También he probado PDM sobre una copia de los fuentes de mi proyecto, definiendo la tarea check dentro de pyproject.toml. Obtengo un código de salida 0.
+
+[Captura de la comprobación con PDM](capturas/pdm-comprobacion.png).
 
 ### Elección
 He elegido Poe the Poet porque es el gestor de tareas que menos tiempo ha tardado en instalarse teniendo uv disponible con 1,200 s.
