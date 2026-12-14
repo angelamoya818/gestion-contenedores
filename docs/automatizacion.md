@@ -83,22 +83,28 @@ Para comparar los tiempos de ejecución utilizaré directamente los fuentes de m
 ### Alternativas
 
 #### GNU Make
-GNU Make permite definir las tareas en un fichero Makefile. En mi entorno de trabajo ya está instalado, por lo que no necesito instalar ninguna herramienta adicional.
+Necesita otra herramienta para gestionar las dependencias de Python.
 
 #### Just
-Just es una herramienta pensada para ejecutar tareas que se definen en un fichero llamado justfile. Al igual que Make necesita un fichero adicional.
+Just es una herramienta pensada para ejecutar tareas que se definen en un fichero llamado justfile. No gestiona dependencias. 
 
 #### Poe the Poet
-Poe the Poet permite definir las tareas dentro de pyproject.toml, me interesa porque podría aprovechar el mismo fichero que utilizo para gestionar las dependencias.
+Poe the Poet permite definir las tareas dentro de pyproject.toml y trabajar conjuntamnete con uv.
 
 #### Taskipy
-Taskipy permite definir tareas dentro de pyproject.toml al igual que Poe the Poet.
+Taskipy permite definir tareas dentro de pyproject.toml al igual que Poe the Poet. Permite automatizar comandos en proyectos python.
 
 #### Duty
 Duty me resulta interesante porque permite definir las tareas directamente en Python dentro de un fichero llamado duties.py.
 
 #### PDM
 PDM permite gestionar las dependencias y definir tareas dentro de pyproject.toml sin necesitar otro gestor.
+
+#### Hatch
+Permite gestionar entornos de Python y definir tareas asociadas a ellos.
+
+#### Pixi
+Permite gestionar dependencias y ejecutar tareas dentro de los entornos que prepara.
 
 ### Comprobación sobre los fuentes
 
