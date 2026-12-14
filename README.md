@@ -35,22 +35,18 @@ La planificación se ha realizado a partir de los usuarios del proyecto, sus nec
 
 ## Automatización del proyecto
 
-Para gestionar las dependencias utilizo [uv](https://docs.astral.sh/uv/) y para ejecutar las tareas utilizo [Poe the Poet](https://poethepoet.natn.io/).
+### Instalación de PDM
 
-Para instalar las herramientas:
-
-curl -LsSf https://astral.sh/uv/install.sh | sh
+curl -sSL https://pdm-project.org/install.sh | bash -s -- -v 2.29.8
 export PATH="$HOME/.local/bin:$PATH"
-uv tool install poethepoet==0.49.0
 
+### Preparación del entorno
 
-Para preparar el entorno e instalar las dependencias:
+pdm use 3.14
+pdm run install
 
-poe install
+### Comprobación de sintaxis
 
-Para comprobar la sintaxis de los ficheros Python:
-
-poe check
-
+pdm run check
 
 La elección de las herramientas está explicada en el [documento de automatización](docs/automatizacion.md).
