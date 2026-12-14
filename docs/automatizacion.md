@@ -14,31 +14,20 @@
 - Tiempo de instalación del gestor, a esto le doy menos importancia porque la instalación no se realiza cada vez que se trabaja con el proyecto (siempre que la diferencia no sea súper grande).
 
 ### ¿Cómo realizo las pruebas?
-Para estudiar las herramientas no necesito usar contenedores, porque ya dispongo del entorno necesario en WSL. En mi caso tengo uv instalado, y además puedo comprobar directamente si las herramientas preparan el entorno del proyecto y permiten utilizar la versión de Python que este necesita.
+Para estudiar las herramientas no uso ya contenedores como hacia antes, porque ya dispongo del entorno necesario en WSL. En mi caso tengo uv instalado, y además puedo comprobar directamente si las herramientas preparan el entorno del proyecto y permiten utilizar la versión de Python que este necesita.
 
 Como mi proyecto actualmente no tiene dependencias externas, en lugar de comparar tiempos de descarga de paquetes me centro en comprobar qué herramienta me permite gestionar correctamente el entorno del proyecto y trabajar con pyproject.toml.
 
 ### Alternativas
 #### uv
 Permite declarar las dependencias en pyproject.toml y guardar las versiones resueltas en uv.lock.
-
-En mi proyecto compruebo que:
-- uv está disponible.
-- uv lock --check valida el estado del fichero de bloqueo.
-- uv sync --locked prepara el entorno sin modificar las versiones fijadas.
-- uv run --no-sync python --version utiliza Python 3.14.10,
-  que cumple la versión 3.14 requerida por el proyecto.
+He comprobado que puedo preparar el entorno de mi proyecto con uv y utilizar Python 3.14.10.
 
 [Captura de comprobación con uv](capturas/uv-dependencias.png).
 
 #### PDM
-Permite declarar las dependencias en pyproject.toml y guardar las versiones resueltas en pdm.lock. Además, también permite definir tareas, por lo que puede servirme tanto para dependencias como para automatización.
-
-En una copia temporal del proyecto compruebo que:
-- PDM está disponible.
-- pdm lock --check valida el fichero de bloqueo.
-- pdm sync --no-self prepara el entorno.
-- pdm run python --version utiliza Python 3.14.10.
+Permite declarar las dependencias en pyproject.toml y guardar las versiones resueltas en pdm.lock. Además, también permite definir tareas sin instalar otro gestor.
+He realizado la comprobación sobre una copia de mi proyecto y he podido preparar el entorno utilizando Python 3.14.10.
 
 [Captura de comprobación con PDM](capturas/pdm-dependencias.png).
 
