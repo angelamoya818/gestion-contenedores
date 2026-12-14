@@ -40,6 +40,23 @@ Permite declarar las dependencias en pyproject.toml, gestionar entornos y defini
 #### Pixi
 Permite declarar dependencias en pyproject.toml y guardar versiones en pixi.lock. También permite gestionar paquetes de otros lenguajes y ejecutar tareas.
 
+### Espacio ocupado
+Utilizo du -sk para medir el espacio ocupado por los gestores una vez instalados en WSL. 
+
+| Gestor | Versión | Espacio (KiB) |
+| --- | --- | ---: |
+| uv (incluyendo uvx) | 0.13.12 | 38420 |
+| PDM | 2.29.8 | 35964 |
+| Poetry | 2.5.3 | 67504 |
+| Hatch | 1.18.2 | 82416 |
+| Pixi | 0.86.0 | 72452 |
+
+- [Medición de uv y PDM](capturas/espacio-uv-pdm.png).
+- [Medición de Poetry y Hatch](capturas/espacio-poetry-hatch.png).
+- [Medición de Pixi](capturas/espacio-pixi.png).
+
+El espacio que ocupaban los gestores me parecía un aspecto importante a considerar. PDM y uv son los gestores que ocupan menos espacio. Como ninguno de los gestores supera los 81 MiB y viendo las diferencias que tienen no creo que esto sea suficiente para descartar ninguna alternativa.
+
 ### Elección gestor de paquetes y dependencias
 Tras estudiar las alternativas uv y PDM me permiten trabajar
 con pyproject.toml, conservar las versiones de las dependencias
