@@ -8,3 +8,6 @@ __pycache__/
 
 # Entorno virtual
 .venv/
+
+# Configuración local de PDM
+.pdm-python
