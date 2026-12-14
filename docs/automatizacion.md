@@ -102,17 +102,8 @@ Para comparar los tiempos de ejecución utilizaré directamente los fuentes de m
 #### GNU Make
 Necesita otra herramienta para gestionar las dependencias de Python.
 
-#### Just
-Just es una herramienta pensada para ejecutar tareas que se definen en un fichero llamado justfile. No gestiona dependencias.
-
 #### Poe the Poet
 Poe the Poet permite definir las tareas dentro de pyproject.toml y trabajar conjuntamnete con uv.
-
-#### Taskipy
-Taskipy permite definir tareas dentro de pyproject.toml al igual que Poe the Poet. Permite automatizar comandos en proyectos python.
-
-#### Duty
-Duty me resulta interesante porque permite definir las tareas directamente en Python dentro de un fichero llamado duties.py.
 
 #### PDM
 PDM permite gestionar las dependencias y definir tareas dentro de pyproject.toml sin necesitar otro gestor.
@@ -141,6 +132,20 @@ También he probado PDM sobre una copia de los fuentes de mi proyecto, definiend
 - [Prueba con PDM](capturas/pdm-preparacion.png).
 
 Estos tiempos son orientativos y no determina qué herramienta es más rapida de forma habitual.
+
+### Espacio ocupado y herramientas adicionales
+Para conocer el espacio que supone incorporar Poe como gestor de tareas utilizo du -sk y obtengo 4604 KiB.
+[Medición del espacio ocupado por Poe](capturas/espacio-poe.png).
+
+Utilizo también las mediciones que he realizado anteriormente
+de los gestores de dependencias.
+
+| Gestores | Número de gestores | Espacio (KiB) |
+| --- | ---: | ---: |
+| uv + Poe | 2 | 43024 |
+| PDM | 1 | 35964 |
+| Hatch | 1 | 82416 |
+| Pixi | 1 | 72452 |
 
 ### Elección
 Mantengo Poe the Poet porque me permite definir las tareas en
