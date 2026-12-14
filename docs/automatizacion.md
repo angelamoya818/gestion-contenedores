@@ -76,8 +76,8 @@ Para comprobar que la sintaxis de mi código es correcta hay que ejecutar los co
 
 ### Criterios de elección
 - Tiempo que añade la herramienta al comprobar la sintaxis del código, ya que esta comprobación se realizará cada vez que se hagan cambios.
-- Necesidad de instalar herramientas adicionales.
-- Posibilidad de aprovechar el fichero pyproject.toml para definir las tareas.
+- Necesidad de instalar herramientas adicionales, quiero reducir herramientas que instalar y mantener.
+- Espacio que ocupan las herramientas adicionales que necesitemos incorporar.
 Para comparar los tiempos de ejecución utilizaré directamente los fuentes de mi proyecto desde WSL.
 
 ### Alternativas
