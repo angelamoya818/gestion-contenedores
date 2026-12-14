@@ -2,4 +2,4 @@ lenguaje: python
 entidad: gestion_contenedores/flota.py
 automatizar:
   fichero: pyproject.toml
-  orden: poe
+  orden: pdm run
