@@ -37,7 +37,7 @@ La planificación se ha realizado a partir de los usuarios del proyecto, sus nec
 
 ### Instalación de PDM
 
-curl -sSL https://pdm-project.org/install.sh | bash -s -- -v 2.29.8
+curl -sSL https://pdm-project.org/install-pdm.py | python3 - -v 2.29.8
 export PATH="$HOME/.local/bin:$PATH"
 
 ### Preparación del entorno
