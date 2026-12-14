@@ -126,10 +126,14 @@ También he probado PDM sobre una copia de los fuentes de mi proyecto, definiend
 | GNU Make | 0,434 s |
 | Poe the Poet | 0,394 s |
 | PDM | 0,364 s |
+| Hatch | 0,228 s |
+| Pixi | 0,415 s |
 
 - [Captura de la comparación](capturas/comparacion-make-poe.png).
 - [Captura de la comprobación con PDM](capturas/pdm-comprobacion.png).
 - [Prueba con PDM](capturas/pdm-preparacion.png).
+- [Comprobación con Hatch](capturas/hatch-comprobacion.png).
+- [Comprobación con Pixi](capturas/pixi-comprobacion.png).
 
 Estos tiempos son orientativos y no determina qué herramienta es más rapida de forma habitual.
 
