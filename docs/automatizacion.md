@@ -1,7 +1,6 @@
 # Automatización del proyecto
 
 ## Gestor de paquetes y dependencias
-Actualmente gestion-contenedores utiliza módulos de la biblioteca estándar de python y no tiene dependencias externas.
 
 ### Criterios de elección
 - Que utilice [pyproject.toml](https://packaging.python.org/en/latest/specifications/pyproject-toml/) para declarar dependencias del proyecto.
