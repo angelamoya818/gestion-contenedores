@@ -177,11 +177,26 @@ PDM, Hatch y Pixi me permiten gestionar las dependencias y las tareas con una mi
 que he medido.
 
 ### Comprobación del funcionamiento de las tareas
+Ya con PDM instalado compruebo que la instalación de dependencias y la comprobación de sintaxis funcionan bien.
 
-#### Comprobación con código correcto
+### Comprobación con código correcto
+Ejecuto pdm run install para preparar el entorno y después compruebo la sintaxis mediante pdm run check. Utilizo echo $? para conocer el código de salida. Obtengo un 0 por lo que ha terminado correctamente.
+
+[Captura de comprobación correcta](capturas/pdm-check-correcto.png).
 
 #### Comprobación con un error de sintaxis
+Para comprobar que la tarea detecta errores, creo un fichero con un error de sintaxis. Al ejecutar pdm run check obtengo un SyntaxError y un código de salida 1 indicando que ha fallado.
+
+[Captura detección del error](capturas/pdm-check-error.png).
 
 #### Comprobación tras eliminar el error
+Elimino el fichero con error de sintaxis y vuelvo a ejecutar pdm run check. Obtengo de nuevo un código de salida 0.
+
+[Captura de la comprobación después de eliminar el error](capturas/pdm-check-recuperado.png).
 
 ### Comprobación desde un entorno limpio
+Para verificar que las instrucciones del README son suficientes utilizo una copia del repositorio y un directorio personal temporal en WSL.
+Al intentar instalar PDM con el instalador inicial obtengo un error porque no encuentra un ejecutable para la versión seleccionada. Utilizo el instalador mediante Python y modifico las instrucciones del README.
+Después preparo el entorno y ejecuto pdm run check, obteniendo un código de salida 0. De esta forma compruebo que puedo realizar estas operaciones.
+
+[Comprobación desde un entorno limpio](capturas/pdm-entorno-limpio.png).
