@@ -41,7 +41,7 @@ Permite declarar las dependencias en pyproject.toml, gestionar entornos y defini
 Permite declarar dependencias en pyproject.toml y guardar versiones en pixi.lock. También permite gestionar paquetes de otros lenguajes y ejecutar tareas.
 
 ### Espacio ocupado
-Utilizo du -sk para medir el espacio ocupado por los gestores una vez instalados en WSL. 
+Utilizo du -sk para medir el espacio ocupado por los gestores una vez instalados en WSL.
 
 | Gestor | Versión | Espacio (KiB) |
 | --- | --- | ---: |
@@ -56,6 +56,23 @@ Utilizo du -sk para medir el espacio ocupado por los gestores una vez instalados
 - [Medición de Pixi](capturas/espacio-pixi.png).
 
 El espacio que ocupaban los gestores me parecía un aspecto importante a considerar. PDM y uv son los gestores que ocupan menos espacio. Como ninguno de los gestores supera los 81 MiB y viendo las diferencias que tienen no creo que esto sea suficiente para descartar ninguna alternativa.
+
+### Comparación de la preparación del entorno
+
+Para comparar uv junto con Poe frente a PDM utilizo dos copias temporales de mi proyecto. Las herramientas y Python ya están
+instalados.
+
+| Comprobación | uv + Poe | PDM |
+| --- | --- | --- |
+| Preparación del entorno | 0,059 s | 1,341 s |
+
+- [Prueba con uv y Poe](capturas/uv-poe-preparacion.png).
+- [Prueba con PDM](capturas/pdm-preparacion.png).
+
+Con uv la preparación del entorno ha tardado menos en esta prueba.
+Con PDM he incluido también la selección del intérprete de Python.
+Estos tiempos son orientativos y no incluyen la instalación de
+las herramientas.
 
 ### Elección gestor de paquetes y dependencias
 Tras ver las alternativas PDM y uv son los gestores que
@@ -86,7 +103,7 @@ Para comparar los tiempos de ejecución utilizaré directamente los fuentes de m
 Necesita otra herramienta para gestionar las dependencias de Python.
 
 #### Just
-Just es una herramienta pensada para ejecutar tareas que se definen en un fichero llamado justfile. No gestiona dependencias. 
+Just es una herramienta pensada para ejecutar tareas que se definen en un fichero llamado justfile. No gestiona dependencias.
 
 #### Poe the Poet
 Poe the Poet permite definir las tareas dentro de pyproject.toml y trabajar conjuntamnete con uv.
@@ -109,35 +126,21 @@ Permite gestionar dependencias y ejecutar tareas dentro de los entornos que prep
 ### Comprobación sobre los fuentes
 
 Para comparar Make y Poe utilizo Python 3.14.10 y compruebo la sintaxis de los fuentes de mi proyecto.
-- Sin gestor de tareas: 1,000 s.
-- Con Make: 0,434 s.
-- Con Poe: 0,394 s.
 
-[Captura de la comparación](capturas/comparacion-make-poe.png).
-
-Los tiempos obtenidos presentan variabilidad y no me permiten determinar qué herramienta es más rápida.
 También he probado PDM sobre una copia de los fuentes de mi proyecto, definiendo la tarea check dentro de pyproject.toml. Obtengo un código de salida 0.
 
-[Captura de la comprobación con PDM](capturas/pdm-comprobacion.png).
+| Gestor | Tiempo de ejecución |
+| --- | ---: |
+| Sin gestor de tareas | 1,000 s |
+| GNU Make | 0,434 s |
+| Poe the Poet | 0,394 s |
+| PDM | 0,364 s |
 
-### Comparación de la preparación del entorno
-
-Para comparar uv junto con Poe frente a PDM utilizo dos copias temporales de mi proyecto. Las herramientas y Python ya están
-instalados.
-
-| Comprobación | uv + Poe | PDM |
-| --- | --- | --- |
-| Preparación del entorno | 0,059 s | 1,341 s |
-| Comprobación de sintaxis | 0,393 s | 0,364 s |
-
-- [Prueba con uv y Poe](capturas/uv-poe-preparacion.png).
+- [Captura de la comparación](capturas/comparacion-make-poe.png).
+- [Captura de la comprobación con PDM](capturas/pdm-comprobacion.png).
 - [Prueba con PDM](capturas/pdm-preparacion.png).
 
-Con uv la preparación del entorno ha tardado menos en esta prueba.
-Con PDM he incluido también la selección del intérprete de Python.
-En la comprobación de sintaxis la diferencia es de 29 ms.
-Estos tiempos son orientativos y no incluyen la instalación de
-las herramientas.
+Estos tiempos son orientativos y no determina qué herramienta es más rapida de forma habitual.
 
 ### Elección
 Mantengo Poe the Poet porque me permite definir las tareas en
@@ -152,7 +155,7 @@ sin tener que modificar la gestión de dependencias del proyecto.
 ### Comprobación del funcionamiento de las tareas
 Una vez que tengo configurados uv y Poe the Poet, compruebo que la instalaciónde dependencias y comprobación de sintaxis funcionan correctamente.
 
-#### Comprobación con código correcto 
+#### Comprobación con código correcto
 Ejecuto poe install paar preparar el entorno y después compruebo la sintaxis mediantet poe check.
 Utilizo echo $? para conocer el código de salida. Obtengo un 0 por lo que ha terminado correctamente.
 [Captura de comprobación correcta](capturas/check-final-correcto.png)
@@ -162,7 +165,7 @@ Para comprobar que la tarea detecta errores, creo un fichero con un error de sin
 [Captura detección del error](capturas/check-final-error-sintaxis.png)
 
 #### Comprobación tras eliminar el error
-Elimino el fichero con error de sintaxis y vuelvo a ejecutar poe check. Obtengo de nuevo un código de salida 0. 
+Elimino el fichero con error de sintaxis y vuelvo a ejecutar poe check. Obtengo de nuevo un código de salida 0.
 [Captura de la comprobación tras eliminar el error](capturas/check-final-recuperado.png)
 
 ### Comprobación desde un entorno limpio
