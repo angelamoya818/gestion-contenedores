@@ -58,14 +58,18 @@ Utilizo du -sk para medir el espacio ocupado por los gestores una vez instalados
 El espacio que ocupaban los gestores me parecía un aspecto importante a considerar. PDM y uv son los gestores que ocupan menos espacio. Como ninguno de los gestores supera los 81 MiB y viendo las diferencias que tienen no creo que esto sea suficiente para descartar ninguna alternativa.
 
 ### Elección gestor de paquetes y dependencias
-Tras estudiar las alternativas uv y PDM me permiten trabajar
-con pyproject.toml, conservar las versiones de las dependencias
-y utilizar Python 3.14.
-En la comparación de la preparación del entorno que realizo
-más adelante uv ha tardado 0,059 s frente a los 1,341 s de PDM.
-Mantengo uv porque me permite gestionar también la versión de
-Python que necesita mi proyecto y preparar el entorno mediante
-una sola orden.
+Tras ver las alternativas PDM y uv son los gestores que
+menos espacio ocupan, pero no considero que las diferencias
+de almacenamiento sean lo suficientemente grandes como
+para descartar el resto de herramientas.
+Tanto uv como PDM me han permitido preparar el entorno del proyecto
+y trabajar con Python 3.14. Aunque con uv he obtenido un tiempo
+de preparación menor, las pruebas no se han realizado exactamente
+en las mismas condiciones.
+Por ahora voy a mantener uv, pero tendré en cuenta que PDM también permite
+automatizar tareas sin instalar otro gestor. Tomaré la decisión
+definitiva tras estudiar los gestores de tareas, ya que me interesa
+reducir la cantidad de herramientas necesarias para el proyecto.
 
 ## Gestor de tareas
 Para comprobar que la sintaxis de mi código es correcta hay que ejecutar los comandos manualmente. Necesito poder realizar esta comprobación mediante una misma orden.
