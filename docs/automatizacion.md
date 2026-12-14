@@ -1,44 +1,50 @@
 # Automatización del proyecto
 
-## Gestor de paquetes y dependencias
+## Gestor de dependencias
 
 ### Requisitos
 - Que utilice [pyproject.toml](https://packaging.python.org/en/latest/specifications/pyproject-toml/) para declarar dependencias del proyecto.
 - Conservar las versiones resueltas de las dependencias para preparar el entorno de forma reproducible.
-- Poder trabajar con la versión de Python requerida por el proyecto.S
+- Poder trabajar con la versión de Python requerida por el proyecto.
 
 ### Criterios de elección
 - Espacio que ocupa el gestor una vez instalado ya que no todos los usuarios tienen la misma capacidad de almacenamiento.
-- Número de herramientas que hay que instalar y mantener para gestionar las dependencias y automatizar las tareas del proyecto.
 - Tiempo necesario para preparar el entorno del proyecto.
-- Tiempo de instalación del gestor, a esto le doy menos importancia porque la instalación no se realiza cada vez que se trabaja con el proyecto (siempre que la diferencia no sea súper grande).
 
 ### ¿Cómo realizo las pruebas?
-Para estudiar las herramientas no uso ya contenedores como hacia antes, porque ya dispongo del entorno necesario en WSL. En mi caso tengo uv instalado, y además puedo comprobar directamente si las herramientas preparan el entorno del proyecto y permiten utilizar la versión de Python que este necesita.
-
-Como mi proyecto actualmente no tiene dependencias externas, en lugar de comparar tiempos de descarga de paquetes me centro en comprobar qué herramienta me permite gestionar correctamente el entorno del proyecto y trabajar con pyproject.toml.
+Para estudiar las herramientas utilizo WSL porque ya dispongo del entorno necesario y puedo realizar las pruebas directamente sobre el proyecto o copias temporales de este.
+Como mi proyecto actualmente no tiene dependencias externas, en lugar de comparar tiempos de descarga de paquetes me centro en comprobar qué herramienta me permite gestionar correctamente el entorno del proyecto y utilizar la versión de Python que necesita.
+Para medir el espacio que ocupan lso gestores una vez instalados utilizo du -sk y para medir el tiempo para preparar el entorno uso time.
 
 ### Alternativas
 #### uv
 Permite declarar las dependencias en pyproject.toml y guardar las versiones resueltas en uv.lock.
+También permite gestionar versiones de Python y crear entornos virtuales.
+
+#### PDM
+Permite declarar las dependencias en pyproject.toml y guardar las versiones resueltas en pdm.lock. 
+También permite gestionar versiones de Python y crear entornos virtuales.
+
+#### Poetry
+Permite gestionar las dependencias del proyecto mediante pyproject.toml y guardar las versiones en poetry.lock. También permite crear entornos virtuales.
+
+#### Hatch
+Permite declarar las dependencias en pyproject.toml, gestionar entornos de Python y guardar las versiones resueltas en pylock.toml.
+
+#### Pixi
+Permite declarar dependencias en pyproject.toml y guardar versiones en pixi.lock. También permite gestionar paquetes de otros lenguajes  y preparar entornos.
+
+### Comprobación de los requisitos
+
+#### uv
 He comprobado que puedo preparar el entorno de mi proyecto con uv y utilizar Python 3.14.10.
 
 [Captura de comprobación con uv](capturas/uv-dependencias.png).
 
 #### PDM
-Permite declarar las dependencias en pyproject.toml y guardar las versiones resueltas en pdm.lock. Además, también permite definir tareas sin instalar otro gestor.
 He realizado la comprobación sobre una copia de mi proyecto y he podido preparar el entorno utilizando Python 3.14.10.
 
 [Captura de comprobación con PDM](capturas/pdm-dependencias.png).
-
-#### Poetry
-Permite gestionar las dependencias del proyecto mediante pyproject.toml y guardar las versiones en poetry.lock. También permite crear entornos virtuales y empaquetar el proyecto.
-
-#### Hatch
-Permite declarar las dependencias en pyproject.toml, gestionar entornos y definir tareas.
-
-#### Pixi
-Permite declarar dependencias en pyproject.toml y guardar versiones en pixi.lock. También permite gestionar paquetes de otros lenguajes y ejecutar tareas.
 
 ### Espacio ocupado
 Utilizo du -sk para medir el espacio ocupado por los gestores una vez instalados en WSL.
@@ -59,14 +65,14 @@ El espacio que ocupaban los gestores me parecía un aspecto importante a conside
 
 ### Comparación de la preparación del entorno
 
-Para comparar uv junto con Poe frente a PDM utilizo dos copias temporales de mi proyecto. Las herramientas y Python ya están
-instalados.
+Para comparar uv frente a PDM utilizo dos copias temporales de mi proyecto. Las herramientas y Python ya están instaladas.
 
-| Comprobación | uv + Poe | PDM |
-| --- | --- | --- |
-| Preparación del entorno | 0,059 s | 1,341 s |
+| Gestor | Tiempo de preparación del entorno |
+| --- | ---: |
+| uv | 0,059 s |
+| PDM | 1,341 s |
 
-- [Prueba con uv y Poe](capturas/uv-poe-preparacion.png).
+- [Prueba con uv](capturas/uv-poe-preparacion.png).
 - [Prueba con PDM](capturas/pdm-preparacion.png).
 
 Con uv la preparación del entorno ha tardado menos en esta prueba.
@@ -74,28 +80,25 @@ Con PDM he incluido también la selección del intérprete de Python.
 Estos tiempos son orientativos y no incluyen la instalación de
 las herramientas.
 
-### Elección gestor de paquetes y dependencias
-Tras ver las alternativas PDM y uv son los gestores que
-menos espacio ocupan, pero no considero que las diferencias
-de almacenamiento sean lo suficientemente grandes como
-para descartar el resto de herramientas.
-Tanto uv como PDM me han permitido preparar el entorno del proyecto
-y trabajar con Python 3.14. Aunque con uv he obtenido un tiempo
-de preparación menor, las pruebas no se han realizado exactamente
-en las mismas condiciones.
+### Conclusiones estudio gestor de dependencias
+Tras ver las alternativas PDM y uv son los gestores que menos espacio ocupan, pero no considero que las diferencias de almacenamiento sean lo suficientemente grandes como para descartar el resto de herramientas.
+Tanto uv como PDM me han permitido preparar el entorno del proyecto y trabajar con Python 3.14. Aunque con uv he obtenido un tiempo de preparación menor, las pruebas no se han realizado exactamente en las mismas condiciones.
 Por ahora voy a mantener uv, pero tendré en cuenta que PDM también permite
-automatizar tareas sin instalar otro gestor. Tomaré la decisión
-definitiva tras estudiar los gestores de tareas, ya que me interesa
+automatizar tareas sin instalar otro gestor. Tomaré la decisión definitiva tras estudiar los gestores de tareas, ya que me interesa
 reducir la cantidad de herramientas necesarias para el proyecto.
 
 ## Gestor de tareas
-Para comprobar que la sintaxis de mi código es correcta hay que ejecutar los comandos manualmente. Necesito poder realizar esta comprobación mediante una misma orden.
+
+### Requisitos
+- Poder definir y ejecutar las tareas del proyecto mediante una misma orden.
 
 ### Criterios de elección
 - Tiempo que añade la herramienta al comprobar la sintaxis del código, ya que esta comprobación se realizará cada vez que se hagan cambios.
 - Necesidad de instalar herramientas adicionales, quiero reducir herramientas que instalar y mantener.
-- Espacio que ocupan las herramientas adicionales que necesitemos incorporar.
-Para comparar los tiempos de ejecución utilizaré directamente los fuentes de mi proyecto desde WSL.
+- Espacio que ocupan las herramientas adicionales que necesitemos incorporar. 
+
+### ¿Cómo realizo las pruebas?
+Para comparar los tiempos de ejecución utilizo directamente los fuentes de mi proyecto desde WSL. Utilizo time para medir lo que tarda cada gestor en ejecutar la tarea check y du -sk para medir el espacio ocupado por las herramientas.
 
 ### Alternativas
 
@@ -115,10 +118,9 @@ Permite gestionar entornos de Python y definir tareas asociadas a ellos.
 Permite gestionar dependencias y ejecutar tareas dentro de los entornos que prepara.
 
 ### Comprobación sobre los fuentes
-
 Para comparar Make y Poe utilizo Python 3.14.10 y compruebo la sintaxis de los fuentes de mi proyecto.
-
-También he probado PDM sobre una copia de los fuentes de mi proyecto, definiendo la tarea check dentro de pyproject.toml. Obtengo un código de salida 0.
+También he probado PDM, Hatch y Pixi sobre copias de los fuentes de mi proyecto, definiendo la tarea check dentro de pyproject.toml. En los tres casos obtengo un código de salida 0.
+Para las pruebas utilizo Python 3.14.10 excepto con Pixi, que utiliza Python 3.14.11.
 
 | Gestor | Tiempo de ejecución |
 | --- | ---: |
@@ -140,7 +142,6 @@ Estos tiempos son orientativos y no determina qué herramienta es más rapida de
 ### Espacio ocupado y herramientas adicionales
 Para conocer el espacio que supone incorporar Poe como gestor de tareas utilizo du -sk y obtengo 4604 KiB.
 [Medición del espacio ocupado por Poe](capturas/espacio-poe.png).
-
 Utilizo también las mediciones que he realizado anteriormente
 de los gestores de dependencias.
 
@@ -151,32 +152,36 @@ de los gestores de dependencias.
 | Hatch | 1 | 82416 |
 | Pixi | 1 | 72452 |
 
+### Conclusiones estudio gestor de tareas
+Hatch es el gestor con el que he obtenido el menor tiempo de ejecución, pero todos los gestores que he probado tardan menos de medio segundo en comprobar la sintaxis de los fuentes de mi proyecto. No considero que las diferencias de tiempo obtenidas sean lo suficientemente grandes como para elegir una herramienta frente a otra, teniendo en cuenta además las diferencias en las condiciones de las pruebas. 
+El espacio que supone incorporar Poe tampoco me parece demasiado elevado, tendré en cuenta el número de herramientas que necesito instalar y mantener para gestionar tanto las dependencias como las tareas del proyecto.
+
+## Elección de las herramientas
+
+### Comparación conjunta
+Una vez estudiados los gestores de dependencias y los gestores de tareas, comparo las distintas combinaciones de herramientas.
+Me interesa reducir el número de gestores que tengo que instalar
+y mantener para trabajar con mi proyecto.
+
+| Gestores | Número de gestores | Espacio (KiB) | Tiempo de check |
+| --- | ---: | ---: | ---: |
+| uv + Poe | 2 | 43024 | 0,394 s |
+| uv + Make | 2 | No medido | 0,434 s |
+| PDM | 1 | 35964 | 0,364 s |
+| Hatch | 1 | 82416 | 0,228 s |
+| Pixi | 1 | 72452 | 0,415 s |
+
 ### Elección
-Mantengo Poe the Poet porque me permite definir las tareas en
-el mismo fichero pyproject.toml que utilizo para las dependencias.
-Aunque PDM permite gestionar las dependencias y las tareas con
-una sola herramienta, en las pruebas realizadas no he observado
-una ventaja relevante al comprobar la sintaxis.
-Como ya tengo configurado uv y he comprobado que funciona
-correctamente junto con Poe, prefiero mantener esta configuración
-sin tener que modificar la gestión de dependencias del proyecto.
+Tras realizar las pruebas no considero que las diferencias de espacio ocupado y tiempo de ejecución sean suficientemente grandes como para determinar la elección de las herramientas. Le doy más importancia al número de gestores que necesito instalar y mantener para trabajar con mi proyecto.
+PDM, Hatch y Pixi me permiten gestionar las dependencias y las tareas con una misma herramienta. Me decanto por PDM porque he podido comprobar que cumple los requisitos que había establecido para el gestor de dependencias y que permite automatizar la comprobación de sintaxis de mi proyecto, además de ser la configuración que menos espacio ocupa de las
+que he medido.
 
 ### Comprobación del funcionamiento de las tareas
-Una vez que tengo configurados uv y Poe the Poet, compruebo que la instalaciónde dependencias y comprobación de sintaxis funcionan correctamente.
 
 #### Comprobación con código correcto
-Ejecuto poe install paar preparar el entorno y después compruebo la sintaxis mediantet poe check.
-Utilizo echo $? para conocer el código de salida. Obtengo un 0 por lo que ha terminado correctamente.
-[Captura de comprobación correcta](capturas/check-final-correcto.png)
 
 #### Comprobación con un error de sintaxis
-Para comprobar que la tarea detecta errores, creo un fichero con un error de sintaxis, al ejecutar poe check obtengo un SyntaxError y un código de salida 1 indicando que ha fallado.
-[Captura detección del error](capturas/check-final-error-sintaxis.png)
 
 #### Comprobación tras eliminar el error
-Elimino el fichero con error de sintaxis y vuelvo a ejecutar poe check. Obtengo de nuevo un código de salida 0.
-[Captura de la comprobación tras eliminar el error](capturas/check-final-recuperado.png)
 
 ### Comprobación desde un entorno limpio
-Para verificar que las instrucciones del README son suficientes utilizo un contenedor nuevo. Descargo el repositorio e instalo las herramientas siguiendo las insrrucciones del README. Después ejecuto poe install y poe check, obteniendo un código de salida 0. De esta forma compruebo que puedo preparar el entorno y comprobar la sintaxis sin depender de la configuración de mi ordenador.
-[Comprobación desde un entorno limpio](capturas/comprobacion-entorno-limpio.png).
