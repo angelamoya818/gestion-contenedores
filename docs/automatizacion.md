@@ -4,7 +4,6 @@
 
 ### Requisitos
 - Que utilice [pyproject.toml](https://packaging.python.org/en/latest/specifications/pyproject-toml/) para declarar dependencias del proyecto.
-- Conservar las versiones resueltas de las dependencias para preparar el entorno de forma reproducible.
 - Poder trabajar con la versión de Python requerida por el proyecto.
 
 ### Criterios de elección
