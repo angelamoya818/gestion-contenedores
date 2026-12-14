@@ -2,11 +2,16 @@
 
 ## Gestor de paquetes y dependencias
 
-### Criterios de elección
+### Requisitos
 - Que utilice [pyproject.toml](https://packaging.python.org/en/latest/specifications/pyproject-toml/) para declarar dependencias del proyecto.
 - Conservar las versiones resueltas de las dependencias para preparar el entorno de forma reproducible.
-- Poder trabajar con la versión de Python requerida por el proyecto.
-- Tener en cuenta el coste de instalar las herramientas necesarias y la posibilidad de utilizar un mismo gestor para las dependencias y las tareas.
+- Poder trabajar con la versión de Python requerida por el proyecto.S
+
+### Criterios de elección
+- Espacio que ocupa el gestor una vez instalado ya que no todos los usuarios tienen la misma capacidad de almacenamiento.
+- Número de herramientas que hay que instalar y mantener para gestionar las dependencias y automatizar las tareas del proyecto.
+- Tiempo necesario para preparar el entorno del proyecto.
+- Tiempo de instalación del gestor, a esto le doy menos importancia porque la instalación no se realiza cada vez que se trabaja con el proyecto (siempre que la diferencia no sea súper grande).
 
 ### ¿Cómo realizo las pruebas?
 Para estudiar las herramientas no necesito usar contenedores, porque ya dispongo del entorno necesario en WSL. En mi caso tengo uv instalado, y además puedo comprobar directamente si las herramientas preparan el entorno del proyecto y permiten utilizar la versión de Python que este necesita.
