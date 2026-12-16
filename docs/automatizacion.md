@@ -71,12 +71,13 @@ Por los resultados obtenidos, me decantaría por uv. Pero antes de tomar una dec
 ## Gestor de tareas
 
 ### Criterios de elección
-- Tiempo que añade la herramienta al comprobar la sintaxis del código, ya que esta comprobación se realizará cada vez que se hagan cambios.
-- Necesidad de instalar herramientas adicionales, quiero reducir herramientas que instalar y mantener.
-
+- Tiempo de instalación del gestor, por el mismo motivo que en los gestores de dependencias ya que puede ser necesario instalarlo desde cero en los siguientes objetivos.
+- Tiempo que añade el gestor al comprobar la sintaxis del código, porque es una tarea que voy a realizar cada vez que haga cambios en mi proyecto.
 
 ### ¿Cómo realizo las pruebas?
-Para comparar los tiempos de ejecución utilizo directamente los fuentes de mi proyecto desde WSL. Utilizo time para medir lo que tarda cada gestor en ejecutar la tarea check.
+Para medir el tiempo de instalación utilizo el mismo procedimiento que con los gestores de dependencias. En el caso de PDM, Hatch y Pixi voya coger las mediciones que ya he realizado anteriormente.
+Para comprobar cuanto tiempo añade cada gestor a la ejecución de la tarea check, primero voy a medir cuánto tarda Python en comprobar la sintaxis de los fuentes de mi proyecto directamente y después realizaré la misma comprobación utilizando cada gestor.
+Al igual que en las pruebas anteriores utilizaré Hyperfine con 3 ejecuciones de calentamiento y 10 mediciones, utilizando Python 3.14.10 en todos los casos.
 
 ### Alternativas
 
