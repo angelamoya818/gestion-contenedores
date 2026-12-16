@@ -83,6 +83,7 @@ Al igual que en las pruebas anteriores utilizaré Hyperfine con 3 ejecuciones de
 
 #### GNU Make
 Necesita otra herramienta para gestionar las dependencias de Python.
+Como ya tengo Make instalado en Ubuntu, he descargado el paquete mediante apt y lo he descomprimido en una carpeta dentro de mi directorio de usuario. Así puedo medir cuánto tarda en descargarse y extraerse sin modificar la instalación que ya tengo y aprovechando las bibliotecas que tiene instaladas Ubuntu.
 
 #### Poe the Poet
 Poe the Poet permite definir las tareas dentro de pyproject.toml y trabajar conjuntamnete con uv.
@@ -96,27 +97,15 @@ Permite gestionar entornos de Python y definir tareas asociadas a ellos.
 #### Pixi
 Permite gestionar dependencias y ejecutar tareas dentro de los entornos que prepara.
 
-### Comprobación sobre los fuentes
-Para comparar Make y Poe utilizo Python 3.14.10 y compruebo la sintaxis de los fuentes de mi proyecto.
-También he probado PDM, Hatch y Pixi sobre copias de los fuentes de mi proyecto, definiendo la tarea check dentro de pyproject.toml. En los tres casos obtengo un código de salida 0.
-Para las pruebas utilizo Python 3.14.10 excepto con Pixi, que utiliza Python 3.14.11.
+### Tiempo de instalación de los gestores de tareas
 
-| Gestor | Tiempo de ejecución |
-| --- | ---: |
-| Sin gestor de tareas | 1,000 s |
-| GNU Make | 0,434 s |
-| Poe the Poet | 0,394 s |
-| PDM | 0,364 s |
-| Hatch | 0,228 s |
-| Pixi | 0,415 s |
+| Gestor | Versión | Tiempo de instalación | Captura |
+| --- | --- | ---: | --- |
+| GNU Make | 4.3 | 0,555 s | [Prueba](capturas/make-instalacion.png) |
+| PDM | 2.29.8 | 15,112 s | [Prueba](capturas/pdm-instalacion.png) |
+| Hatch | 1.18.2 | 0,918 s | [Prueba](capturas/hatch-instalacion.png) |
+| Pixi | 0.86.0 | 2,674 s | [Prueba](capturas/pixi-instalacion.png) |
 
-- [Captura de la comparación](capturas/comparacion-make-poe.png).
-- [Captura de la comprobación con PDM](capturas/pdm-comprobacion.png).
-- [Prueba con PDM](capturas/pdm-preparacion.png).
-- [Comprobación con Hatch](capturas/hatch-comprobacion.png).
-- [Comprobación con Pixi](capturas/pixi-comprobacion.png).
-
-Estos tiempos son orientativos y no determina qué herramienta es más rapida de forma habitual.
 
 
 ### Conclusiones estudio gestor de tareas
