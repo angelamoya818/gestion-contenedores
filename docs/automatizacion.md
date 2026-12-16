@@ -6,7 +6,6 @@
 - Que utilice [pyproject.toml](https://packaging.python.org/en/latest/specifications/pyproject-toml/) para declarar dependencias del proyecto.
 
 ### Criterios de elección
-- Espacio que ocupa el gestor una vez instalado ya que no todos los usuarios tienen la misma capacidad de almacenamiento.
 - Tiempo necesario para preparar el entorno del proyecto.
 
 ### ¿Cómo realizo las pruebas?
