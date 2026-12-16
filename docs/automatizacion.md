@@ -29,6 +29,7 @@ Al igual que en los otros gestores que estudé anteriormente la instalación de 
 
 #### Hatch
 Permite declarar las dependencias en pyproject.toml, gestionar entornos de Python y guardar las versiones resueltas en pylock.toml.
+De nuevo he optado por utilizar el programa ya compilado para evitar instalar herramientas adicionales. En este caso lo he descargado directamente siguiendo las instrucciones de su [documentación oficial](https://hatch.pypa.io/latest/install/) y lo he descomprimido en la carpeta correspondiente.
 
 #### Pixi
 Permite declarar dependencias en pyproject.toml y guardar versiones en pixi.lock. También permite gestionar paquetes de otros lenguajes  y preparar entornos.
@@ -40,6 +41,7 @@ Permite declarar dependencias en pyproject.toml y guardar versiones en pixi.lock
 | uv | 0.13.12 | 2,412 s | [Prueba](capturas/uv-instalacion.png) |
 | PDM | 2.29.8 | 15,112 s | [Prueba](capturas/pdm-instalacion.png) |
 | Poetry | 2.5.3 | 12,462 s | [Prueba](capturas/poetry-instalacion.png) |
+| Hatch | 1.18.2 | 0,918 s | [Prueba](capturas/hatch-instalacion.png) |
 
 ### Conclusiones estudio gestor de dependencias
 
