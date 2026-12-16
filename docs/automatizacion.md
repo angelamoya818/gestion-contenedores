@@ -20,8 +20,8 @@ Permite declarar las dependencias en pyproject.toml y guardar las versiones resu
 Para instalar uv he visto que puedo hacerlo mediante pip, pipx o utilizando su [instalador oficial](https://docs.astral.sh/uv/getting-started/installation/). He utilizado su instalador oficial porque descarga el programa ya compilado y no tengo que instalar ninguna herramienta adicional.
 
 #### PDM
-Permite declarar las dependencias en pyproject.toml y guardar las versiones resueltas en pdm.lock. 
-También permite gestionar versiones de Python y crear entornos virtuales.
+Permite declarar las dependencias en pyproject.toml y guardar las versiones resueltas en pdm.lock. También permite gestionar versiones de Python y crear entornos virtuales.
+Para instalar PDM he visto que puedo utilizar el instalador mediante Python o descargar el programa ya compilado mediante su [instalador oficial](https://pdm-project.org/latest/). He utilizado esta segunda opción para evitar tener que instalar las dependencias del propio gestor por separado también.
 
 #### Poetry
 Permite gestionar las dependencias del proyecto mediante pyproject.toml y guardar las versiones en poetry.lock. También permite crear entornos virtuales.
@@ -37,6 +37,7 @@ Permite declarar dependencias en pyproject.toml y guardar versiones en pixi.lock
 | Gestor | Versión | Tiempo de instalación | Captura |
 | --- | --- | ---: | --- |
 | uv | 0.13.12 | 2,412 s | [Prueba](capturas/uv-instalacion.png) |
+| PDM | 2.29.8 | 15,112 s | [Prueba](capturas/pdm-instalacion.png) |
 
 ### Conclusiones estudio gestor de dependencias
 
