@@ -3,7 +3,3 @@ name = "gestion-contenedores"
 version = "0.3.0"
 requires-python = "==3.14.*"
 dependencies = []
-
-[tool.pdm.scripts]
-install = "pdm sync --no-self"
-check = { shell = "python -m py_compile gestion_contenedores/*.py" }
