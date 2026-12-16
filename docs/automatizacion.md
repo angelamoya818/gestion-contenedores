@@ -7,12 +7,17 @@
 
 ### Criterios de elección
 - Tiempo de instalación del gestor, porque en los siguientes objetivos habrá que trabajar con contenedores en los que puede ser necesario instalarlo desde cero. Cuanto menos tarde en instalarse menos tardarán en prepararse estos entornos.
--Tiempo de ejecución de la instalación de dependencias, porque es necesario para preparar el proyecto en nuevos entornos. Lo que pasa es que ahora mismo mi proyecto no tiene dependencias externas, así que voy a medir cuánto tarda cada gestor en comprobar que no hay nada que instalar.
+- Tiempo de ejecución de la instalación de dependencias, porque es necesario para preparar el proyecto en nuevos entornos. Lo que pasa es que ahora mismo mi proyecto no tiene dependencias externas, así que voy a medir cuánto tarda cada gestor en comprobar que no hay nada que instalar.
+
+### ¿Cómo realizo las pruebas?
+Para realizar las pruebas utilizo Ubuntu 24.04 mediante WSL. Como ya tengo los gestores instalados en mi ordenador, voy a utilizar una carpeta distinta para cada uno dentro de mi directorio de usuario para que las instalaciones que ya tengo no interfieran en las pruebas.
+Para cada gestor voy a investigar las distintas formas de instalarlo e intentar encontrar la más rápida. Para medir cuánto tarda en descargarse e instalarse utilizo time y me quedo con el valor real, que indica el tiempo que ha pasado desde que comienza la instalación hasta que termina.
 
 ### Alternativas
+
 #### uv
-Permite declarar las dependencias en pyproject.toml y guardar las versiones resueltas en uv.lock.
-También permite gestionar versiones de Python y crear entornos virtuales.
+Permite declarar las dependencias en pyproject.toml y guardar las versiones resueltas en uv.lock. También permite gestionar versiones de Python y crear entornos virtuales.
+Para instalar uv he visto que puedo hacerlo mediante pip, pipx o utilizando su [instalador oficial](https://docs.astral.sh/uv/getting-started/installation/). He utilizado su instalador oficial porque descarga el programa ya compilado y no tengo que instalar ninguna herramienta adicional.
 
 #### PDM
 Permite declarar las dependencias en pyproject.toml y guardar las versiones resueltas en pdm.lock. 
@@ -27,6 +32,11 @@ Permite declarar las dependencias en pyproject.toml, gestionar entornos de Pytho
 #### Pixi
 Permite declarar dependencias en pyproject.toml y guardar versiones en pixi.lock. También permite gestionar paquetes de otros lenguajes  y preparar entornos.
 
+### Tiempo de instalación de los gestores
+
+| Gestor | Versión | Tiempo de instalación | Captura |
+| --- | --- | ---: | --- |
+| uv | 0.13.12 | 2,412 s | [Prueba](capturas/uv-instalacion.png) |
 
 ### Conclusiones estudio gestor de dependencias
 
