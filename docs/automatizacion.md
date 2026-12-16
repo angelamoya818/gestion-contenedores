@@ -57,9 +57,11 @@ Como ya tengo los entornos preparados y mi proyecto no tiene dependencias extern
 | Poetry (primera prueba) | 653,7 ms | 80,2 ms | [Prueba](capturas/poetry-tiempo-dependencias-1.png) |
 | Poetry (segunda prueba) | 693,4 ms | 129,7 ms | [Prueba](capturas/poetry-tiempo-dependencias-2.png) |
 | Hatch | No medido | — | [Prueba](capturas/hatch-tiempo-dependencias.png) |
+| Pixi | 52,9 ms | 10,7 ms | [Prueba](capturas/pixi-tiempo-dependencias.png) |
 
 Al realizar la prueba con Poetry Hyperfine me avisó que había valores atípicos. Al realizar la prueba de nuevo para comprobar si volvía a pasar me ha aparecido el mismo aviso. Como los tiempos varían bastante  puesto ambas mediciones.
 En el caso de Hatch no he podido realizar la medición, al ejecutar hatch dep lock me indica que no hay dependencias y no genera el fichero pylock.toml. Al intentar ejecutar hatch dep sync me pide ese fichero, por lo que no he podido realizar la misma prueba que con los demás gestores.
+Para Pixi he especificado la versión de Python 3.14.10 para utilizar la misma que en las demás pruebas. Tenemos en cuenta que Pixi tambien gestiona Python como una dependencia del entorno.
 
 ### Conclusiones estudio gestor de dependencias
 
