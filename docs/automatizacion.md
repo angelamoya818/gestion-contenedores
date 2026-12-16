@@ -115,6 +115,7 @@ He comprobado cuánto tarda Python en comprobar la sintaxis de los fuentes de mi
 | Gestor | Tiempo medio | Desviación típica | Tiempo añadido | Captura |
 | --- | ---: | ---: | ---: | --- |
 | Sin gestor | 34,5 ms | 2,6 ms | — | [Prueba](capturas/check-sin-gestor.png) |
+| GNU Make | 35,9 ms | 2,5 ms | 1,4 ms | [Prueba](capturas/check-make.png) |
 
 ### Conclusiones estudio gestor de tareas
 
