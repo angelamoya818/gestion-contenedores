@@ -124,15 +124,33 @@ He comprobado cuánto tarda Python en comprobar la sintaxis de los fuentes de mi
 Al igual que con Poetry Hyperfine ha detectado valores atípicos al realizar la prueba con Pixi. He decidido conservar los resultados obtenidos aunque tendré en cuenta la elevada desviación típica a la hora de comparar los tiempos.
 
 ### Conclusiones estudio gestor de tareas
-
-
-## Elección de las herramientas
+Poe the Poet y GNU Make son los gestores que menos han tardado en instalarse aunque hay que tener en cuenta que para instalar Poe the Poet ya tenía instalado uv.
+En cuanto al tiempo de ejecución de la tarea check GNU Make es el que menos tiempo añade respecto a comprobar la sintaxis directamente con Python, con una diferencia de 1,4 msy después Poe the Poet con 61,1 ms.
+PDM es el que más ha tardado tanto en instalarse como en ejecutar la tarea check. En el caso de Pixi también hay que tener en cuenta que los tiempos de ejecución han variado bastante entre las distintas pruebas.
+Teniendo en cuenta estos resultados, me decantaría por GNU Make como gestor de tareas.
 
 ### Comparación conjunta
+Una vez estudiados los gestores de dependencias y de tareas por separado voy a comparar las distintas opciones teniendo en cuenta que algunos de los gestores que he probado permiten hacer ambas cosas.
+Para GNU Make y Poe the Poet utilizo uv como gestor de dependencias porque es el que mejores resultados ha obtenido en la ejecución de la instalación de dependencias y uno de los que menos ha tardado en instalarse.
+Para calcular el tiempo de instalación de estas dos combinaciones sumo los tiempos que he obtenido anteriormente al instalar cada herramienta por separado.
 
+| Gestores | Tiempo de instalación | Tiempo de ejecución de la instalación de dependencias | Tiempo de ejecución de check |
+| --- | ---: | ---: | ---: |
+| uv + GNU Make | 2,967 s | 6,6 ms | 35,9 ms |
+| uv + Poe the Poet | 2,931 s | 6,6 ms | 95,6 ms |
+| PDM | 15,112 s | 386,1 ms | 334,7 ms |
+| Hatch | 0,918 s | No medido | 148,2 ms |
+| Pixi | 2,674 s | 52,9 ms | 154,3 ms |
+
+Los tiempos de instalación incluyen la descarga de las herramientas, por lo que pueden variar. En el caso de GNU Make he medido la descarga y extracción del paquete aprovechando las bibliotecas que ya tenía instaladas en Ubuntu.
 
 ### Elección
-
+Finalmente me decanto por uv como gestor de dependencias y GNU Make como gestor de tareas.
+Aunque PDM, Hatch y Pixi me permiten gestionar las dependencias y las tareas con una misma herramienta viendo los resultados obtenidos no considero que utilizar dos gestores suponga un inconveniente como para descartarlos.
+Hatch es el que menos ha tardado en instalarse pero no he podido realizar la misma comprobación de dependencias que con el resto de gestores y tarda más en ejecutar la tarea check. Con Pixi el tiempo de instalación es parecido al de uv junto con GNU Make, pero también he obtenido tiempos mayores en las otras dos pruebas.
+Entre utilizar uv con Poe the Poet o con GNU Make hay una diferencia de 0,036 segundos en el tiempo de instalación. Sin embargo, al ejecutar la tarea check la diferencia es de 59,7 ms a favor de GNU Make.
+Le doy más importancia a esta última diferencia porque voy a comprobar la sintaxis del código muchas más veces de las que voy a instalar las herramientas.
+Teniendo en cuenta que actualmente mi proyecto no tiene dependencias externas, volveré a valorar esta decisión si al incorporarlas cambian las necesidades del proyecto.
 
 ### Comprobación del funcionamiento de las tareas
 Ya con PDM instalado compruebo que la instalación de dependencias y la comprobación de sintaxis funcionan bien.
