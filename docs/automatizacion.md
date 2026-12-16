@@ -33,6 +33,7 @@ De nuevo he optado por utilizar el programa ya compilado para evitar instalar he
 
 #### Pixi
 Permite declarar dependencias en pyproject.toml y guardar versiones en pixi.lock. También permite gestionar paquetes de otros lenguajes  y preparar entornos.
+Otra vez he utilizado su [instalador oficial](https://pixi.sh/latest/installation/).
 
 ### Tiempo de instalación de los gestores
 
@@ -42,6 +43,7 @@ Permite declarar dependencias en pyproject.toml y guardar versiones en pixi.lock
 | PDM | 2.29.8 | 15,112 s | [Prueba](capturas/pdm-instalacion.png) |
 | Poetry | 2.5.3 | 12,462 s | [Prueba](capturas/poetry-instalacion.png) |
 | Hatch | 1.18.2 | 0,918 s | [Prueba](capturas/hatch-instalacion.png) |
+| Pixi | 0.86.0 | 2,674 s | [Prueba](capturas/pixi-instalacion.png) |
 
 ### Conclusiones estudio gestor de dependencias
 
