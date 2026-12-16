@@ -118,6 +118,7 @@ He comprobado cuánto tarda Python en comprobar la sintaxis de los fuentes de mi
 | GNU Make | 35,9 ms | 2,5 ms | 1,4 ms | [Prueba](capturas/check-make.png) |
 | Poe the Poet | 95,6 ms | 3,2 ms | 61,1 ms | [Prueba](capturas/check-poe.png) |
 | PDM | 334,7 ms | 24,1 ms | 300,2 ms | [Prueba](capturas/check-pdm.png) |
+| Hatch | 148,2 ms | 9,6 ms | 113,7 ms | [Prueba](capturas/check-hatch.png) |
 
 ### Conclusiones estudio gestor de tareas
 
