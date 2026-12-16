@@ -64,7 +64,9 @@ En el caso de Hatch no he podido realizar la medición, al ejecutar hatch dep lo
 Para Pixi he especificado la versión de Python 3.14.10 para utilizar la misma que en las demás pruebas. Tenemos en cuenta que Pixi tambien gestiona Python como una dependencia del entorno.
 
 ### Conclusiones estudio gestor de dependencias
-
+Hatch es el gestor que menos ha tardado en instalarse, seguido de uv y Pixi, aunque la diferencia era muy pequeña. Y Poetry y PDM han tardado más de 12 segundos en instalarse.
+En cuanto al tiempo de ejecución de la instalación de dependencias, uv es el que menos ha tardado, seguido de Pixi. Tenemos que tener en cuenta que actualmente mi proyecto no tiene dependencias externas, por lo que estos resultados pueden cambiar cuando las tenga.
+Por los resultados obtenidos, me decantaría por uv. Pero antes de tomar una decisión definitiva voy a estudiar los gestores de tareas porque algunas de las herramientas que he probado permiten gestionar tanto las dependencias como las tareas del proyecto.
 
 ## Gestor de tareas
 
