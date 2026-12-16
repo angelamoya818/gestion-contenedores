@@ -35,18 +35,58 @@ La planificación se ha realizado a partir de los usuarios del proyecto, sus nec
 
 ## Automatización del proyecto
 
-### Instalación de PDM
+Para gestionar las dependencias utilizo uv y para automatizar las tareas del proyecto utilizo GNU Make.
+La comparación de las herramientas y los motivos por los que las he elegido se encuentran en [Automatización del proyecto](docs/automatizacion.md).
 
-curl -sSL https://pdm-project.org/install-pdm.py | python3 - -v 2.29.8
+### Requisitos
+
+- Python 3.14.
+- [uv](https://docs.astral.sh/uv/getting-started/installation/).
+- [GNU Make](https://www.gnu.org/software/make/).
+
+### Instalación de las herramientas
+
+Para instalar uv en Linux utilizo su instalador oficial:
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+Para que esté disponible en la termnial:
+```bash
 export PATH="$HOME/.local/bin:$PATH"
+```
 
-### Preparación del entorno
+Si GNU Make no está instalado, en Ubuntu se puede descargar y extraer en el directorio del usuario:
+```bash
+mkdir -p "$HOME/.local/bin"
+directorio=$(mktemp -d)
+(
+    cd "$directorio" &&
+    apt download make &&
+    dpkg-deb -x make_*.deb . &&
+    install -m 755 usr/bin/make "$HOME/.local/bin/make"
+)
+```
 
-pdm use 3.14
-pdm run install
+Para comprobar que ambas herramientas están disponibles:
+```bash
+uv --version
+make --version
+```
+
+### Instalación de dependencias
+
+Desde la raíz ejecuto:
+```bash
+make install
+```
 
 ### Comprobación de sintaxis
 
-pdm run check
+Una vez preparado el entorno, para comprobar la sintaxis de los fuentes ejecuto:
+```bash
+make check
+```
 
-La elección de las herramientas está explicada en el [documento de automatización](docs/automatizacion.md).
+Esta tarea utiliza el módulo py_compile de Python para comprobar la sintaxis de los ficheros de gestion_contenedores sin ejecutar las pruebas del proyecto.
+Si encuentra algún error de sintaxis, muestra el fichero y la línea en la que se encuentra el error.

@@ -153,26 +153,19 @@ Le doy más importancia a esta última diferencia porque voy a comprobar la sint
 Teniendo en cuenta que actualmente mi proyecto no tiene dependencias externas, volveré a valorar esta decisión si al incorporarlas cambian las necesidades del proyecto.
 
 ### Comprobación del funcionamiento de las tareas
-Ya con PDM instalado compruebo que la instalación de dependencias y la comprobación de sintaxis funcionan bien.
 
-### Comprobación con código correcto
-Ejecuto pdm run install para preparar el entorno y después compruebo la sintaxis mediante pdm run check. Utilizo echo $? para conocer el código de salida. Obtengo un 0 por lo que ha terminado correctamente.
+#### Comprobación desde una copia limpia del proyecto
+Para comprobar que las tareas funcionan he utilizado una copia de los archivos del repositorio sin incluir el entorno virtual que ya tenía en mi ordenador.
+He ejecutado make install para preparar el entorno y después make check para comprobar la sintaxis de los fuentes. Mediante echo $? he comprobado que la tarea ha terminado correctamente al obtener un código de salida 0.
 
-[Captura de comprobación correcta](capturas/pdm-check-correcto.png).
+[Comprobación de la instalación y la sintaxis](capturas/make-entorno-limpio.png).
 
 #### Comprobación con un error de sintaxis
-Para comprobar que la tarea detecta errores, creo un fichero con un error de sintaxis. Al ejecutar pdm run check obtengo un SyntaxError y un código de salida 1 indicando que ha fallado.
+Para comprobar que la tarea detecta los errores he creado un fichero temporal con un error de sintaxis dentro de gestion_contenedores. Al ejecutar make check se muestra el error y obtengo un código de salida distinto de 0.
 
-[Captura detección del error](capturas/pdm-check-error.png).
+[Comprobación con un error de sintaxis](capturas/make-check-error.png).
 
-#### Comprobación tras eliminar el error
-Elimino el fichero con error de sintaxis y vuelvo a ejecutar pdm run check. Obtengo de nuevo un código de salida 0.
+#### Comprobación después de eliminar el error
+He eliminado el fichero temporal y he vuelto a ejecutar make check. En este caso vuelvo a obtener un código de salida 0.
 
-[Captura de la comprobación después de eliminar el error](capturas/pdm-check-recuperado.png).
-
-### Comprobación desde un entorno limpio
-Para verificar que las instrucciones del README son suficientes utilizo una copia del repositorio y un directorio personal temporal en WSL.
-Al intentar instalar PDM con el instalador inicial obtengo un error porque no encuentra un ejecutable para la versión seleccionada. Utilizo el instalador mediante Python y modifico las instrucciones del README.
-Después preparo el entorno y ejecuto pdm run check, obteniendo un código de salida 0. De esta forma compruebo que puedo realizar estas operaciones.
-
-[Comprobación desde un entorno limpio](capturas/pdm-entorno-limpio.png).
+[Comprobación después de eliminar el error](capturas/make-check-recuperado.png).
