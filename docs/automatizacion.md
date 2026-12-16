@@ -54,6 +54,10 @@ Como ya tengo los entornos preparados y mi proyecto no tiene dependencias extern
 | --- | ---: | ---: | --- |
 | uv | 6,6 ms | 0,6 ms | [Prueba](capturas/uv-tiempo-dependencias.png) |
 | PDM | 386,1 ms | 12,3 ms | [Prueba](capturas/pdm-tiempo-dependencias.png) |
+| Poetry (primera prueba) | 653,7 ms | 80,2 ms | [Prueba](capturas/poetry-tiempo-dependencias-1.png) |
+| Poetry (segunda prueba) | 693,4 ms | 129,7 ms | [Prueba](capturas/poetry-tiempo-dependencias-2.png) |
+
+Al realizar la prueba con Poetry Hyperfine me avisó que había valores atípicos. Al realizar la prueba de nuevo para comprobar si volvía a pasar me ha aparecido el mismo aviso. Como los tiempos varían bastante  puesto ambas mediciones.
 
 ### Conclusiones estudio gestor de dependencias
 
