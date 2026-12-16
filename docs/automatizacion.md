@@ -10,8 +10,9 @@
 - Tiempo de ejecución de la instalación de dependencias, porque es necesario para preparar el proyecto en nuevos entornos. Lo que pasa es que ahora mismo mi proyecto no tiene dependencias externas, así que voy a medir cuánto tarda cada gestor en comprobar que no hay nada que instalar.
 
 ### ¿Cómo realizo las pruebas?
-Para realizar las pruebas utilizo Ubuntu 24.04 mediante WSL. Como ya tengo los gestores instalados en mi ordenador, voy a utilizar una carpeta distinta para cada uno dentro de mi directorio de usuario para que las instalaciones que ya tengo no interfieran en las pruebas.
+- Para realizar las pruebas utilizo Ubuntu 24.04 mediante WSL. Como ya tengo los gestores instalados en mi ordenador, voy a utilizar una carpeta distinta para cada uno dentro de mi directorio de usuario para que las instalaciones que ya tengo no interfieran en las pruebas.
 Para cada gestor voy a investigar las distintas formas de instalarlo e intentar encontrar la más rápida. Para medir cuánto tarda en descargarse e instalarse utilizo time y me quedo con el valor real, que indica el tiempo que ha pasado desde que comienza la instalación hasta que termina.
+- Para medir el tiempo de ejecución de la instalación de dependencias voy a utilizar [Hyperfine](https://github.com/sharkdp/hyperfine), que me permite ejecutar varias veces una misma orden y obtener el tiempo medio. Realizaré 3 ejecuciones previas y 10 mediciones con cada gestor. Utilizaré copias del proyecto con los entornos ya preparados para evitar incluir en la medición el tiempo que tarda cada gestor en crearlos.
 
 ### Alternativas
 
@@ -44,6 +45,14 @@ Otra vez he utilizado su [instalador oficial](https://pixi.sh/latest/installatio
 | Poetry | 2.5.3 | 12,462 s | [Prueba](capturas/poetry-instalacion.png) |
 | Hatch | 1.18.2 | 0,918 s | [Prueba](capturas/hatch-instalacion.png) |
 | Pixi | 0.86.0 | 2,674 s | [Prueba](capturas/pixi-instalacion.png) |
+
+### Tiempo de ejecución de la instalación de dependencias
+
+Como ya tengo los entornos preparados y mi proyecto no tiene dependencias externas, compruebo cuánto tarda cada gestor en realizar esta operación cuando no hay nada nuevo que instalar. Excluyo la instalación del propio proyecto.
+
+| Gestor | Tiempo medio | Desviación típica | Captura |
+| --- | ---: | ---: | --- |
+| uv | 6,6 ms | 0,6 ms | [Prueba](capturas/uv-tiempo-dependencias.png) |
 
 ### Conclusiones estudio gestor de dependencias
 
