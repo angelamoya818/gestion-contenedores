@@ -25,6 +25,7 @@ Para instalar PDM he visto que puedo utilizar el instalador mediante Python o de
 
 #### Poetry
 Permite gestionar las dependencias del proyecto mediante pyproject.toml y guardar las versiones en poetry.lock. También permite crear entornos virtuales.
+Al igual que en los otros gestores que estudé anteriormente la instalación de Poetry se puede hacer mediante pipx o utilizando su [instalador oficial](https://python-poetry.org/docs/). He utilizado el instalador porque ya tengo Python instalado y así evito tener que instalar pipx. También he desactivado la caché de pip para que no reutilice paquetes descargados anteriormente.
 
 #### Hatch
 Permite declarar las dependencias en pyproject.toml, gestionar entornos de Python y guardar las versiones resueltas en pylock.toml.
@@ -38,6 +39,7 @@ Permite declarar dependencias en pyproject.toml y guardar versiones en pixi.lock
 | --- | --- | ---: | --- |
 | uv | 0.13.12 | 2,412 s | [Prueba](capturas/uv-instalacion.png) |
 | PDM | 2.29.8 | 15,112 s | [Prueba](capturas/pdm-instalacion.png) |
+| Poetry | 2.5.3 | 12,462 s | [Prueba](capturas/poetry-instalacion.png) |
 
 ### Conclusiones estudio gestor de dependencias
 
