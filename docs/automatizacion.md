@@ -6,7 +6,8 @@
 - Que utilice [pyproject.toml](https://packaging.python.org/en/latest/specifications/pyproject-toml/) para declarar dependencias del proyecto.
 
 ### Criterios de elección
-
+- Tiempo de instalación del gestor, porque en los siguientes objetivos habrá que trabajar con contenedores en los que puede ser necesario instalarlo desde cero. Cuanto menos tarde en instalarse menos tardarán en prepararse estos entornos.
+-Tiempo de ejecución de la instalación de dependencias, porque es necesario para preparar el proyecto en nuevos entornos. Lo que pasa es que ahora mismo mi proyecto no tiene dependencias externas, así que voy a medir cuánto tarda cada gestor en comprobar que no hay nada que instalar.
 
 ### Alternativas
 #### uv
