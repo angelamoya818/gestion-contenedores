@@ -87,6 +87,7 @@ Como ya tengo Make instalado en Ubuntu, he descargado el paquete mediante apt y 
 
 #### Poe the Poet
 Poe the Poet permite definir las tareas dentro de pyproject.toml y trabajar conjuntamnete con uv.
+Para instalar Poe the Poet he utilizado uv quw es una de las opciones que ofrece su [documentación oficial](https://poethepoet.natn.io/installation.html) y es uno de los gestores de dependencias que estoy estudiando. He desactivado la caché para evitar que se reutilicen paquetes descargados anteriormente.
 
 #### PDM
 PDM permite gestionar las dependencias y definir tareas dentro de pyproject.toml sin necesitar otro gestor.
@@ -105,7 +106,7 @@ Permite gestionar dependencias y ejecutar tareas dentro de los entornos que prep
 | PDM | 2.29.8 | 15,112 s | [Prueba](capturas/pdm-instalacion.png) |
 | Hatch | 1.18.2 | 0,918 s | [Prueba](capturas/hatch-instalacion.png) |
 | Pixi | 0.86.0 | 2,674 s | [Prueba](capturas/pixi-instalacion.png) |
-
+| Poe the Poet | 0.49.0 | 0,519 s | [Prueba](capturas/poe-instalacion.png) |
 
 
 ### Conclusiones estudio gestor de tareas
