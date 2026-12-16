@@ -53,6 +53,7 @@ Como ya tengo los entornos preparados y mi proyecto no tiene dependencias extern
 | Gestor | Tiempo medio | Desviación típica | Captura |
 | --- | ---: | ---: | --- |
 | uv | 6,6 ms | 0,6 ms | [Prueba](capturas/uv-tiempo-dependencias.png) |
+| PDM | 386,1 ms | 12,3 ms | [Prueba](capturas/pdm-tiempo-dependencias.png) |
 
 ### Conclusiones estudio gestor de dependencias
 
