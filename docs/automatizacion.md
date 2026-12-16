@@ -108,6 +108,13 @@ Permite gestionar dependencias y ejecutar tareas dentro de los entornos que prep
 | Pixi | 0.86.0 | 2,674 s | [Prueba](capturas/pixi-instalacion.png) |
 | Poe the Poet | 0.49.0 | 0,519 s | [Prueba](capturas/poe-instalacion.png) |
 
+### Tiempo de ejecución de la tarea check
+
+He comprobado cuánto tarda Python en comprobar la sintaxis de los fuentes de mi proyecto sin utilizar ningún gestor de tareas. Utilizo este tiempo como referencia para calcular cuánto tiempo añade cada gestor.
+
+| Gestor | Tiempo medio | Desviación típica | Tiempo añadido | Captura |
+| --- | ---: | ---: | ---: | --- |
+| Sin gestor | 34,5 ms | 2,6 ms | — | [Prueba](capturas/check-sin-gestor.png) |
 
 ### Conclusiones estudio gestor de tareas
 
