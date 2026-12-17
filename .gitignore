@@ -1,3 +1,13 @@
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Archivos generados por Python
+__pycache__/
+*.pyc
+
+# Entorno virtual
+.venv/
+
+# Configuración local de PDM
+.pdm-python
