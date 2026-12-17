@@ -137,13 +137,14 @@ Teniendo en cuenta estos resultados, me decantaría por GNU Make como gestor de 
 
 ### Comparación conjunta
 Una vez estudiados los gestores de dependencias y de tareas por separado voy a comparar las distintas opciones teniendo en cuenta que algunos de los gestores que he probado permiten hacer ambas cosas.
-Para GNU Make y Poe the Poet utilizo uv como gestor de dependencias porque es el que mejores resultados ha obtenido en la ejecución de la instalación de dependencias y uno de los que menos ha tardado en instalarse.
+Para GNU Make, Poe the Poet y Taskipyu utilizo uv como gestor de dependencias porque es el que mejores resultados ha obtenido en la ejecución de la instalación de dependencias y uno de los que menos ha tardado en instalarse.
 Para calcular el tiempo de instalación de estas dos combinaciones sumo los tiempos que he obtenido anteriormente al instalar cada herramienta por separado.
 
 | Gestores | Tiempo de instalación | Tiempo de ejecución de la instalación de dependencias | Tiempo de ejecución de check |
 | --- | ---: | ---: | ---: |
 | uv + GNU Make | 2,967 s | 6,6 ms | 35,9 ms |
 | uv + Poe the Poet | 2,931 s | 6,6 ms | 95,6 ms |
+| uv + Taskipy | 3,761 s | 6,6 ms | 127,3 ms |
 | PDM | 15,112 s | 386,1 ms | 334,7 ms |
 | Hatch | 0,918 s | No medido | 148,2 ms |
 | Pixi | 2,674 s | 52,9 ms | 154,3 ms |
