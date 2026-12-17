@@ -167,16 +167,16 @@ Teniendo en cuenta que actualmente mi proyecto no tiene dependencias externas, v
 
 #### Comprobación desde una copia limpia del proyecto
 Para comprobar que las tareas funcionan he utilizado una copia de los archivos del repositorio sin incluir el entorno virtual que ya tenía en mi ordenador.
-He ejecutado make install para preparar el entorno y después make check para comprobar la sintaxis de los fuentes. Mediante echo $? he comprobado que la tarea ha terminado correctamente al obtener un código de salida 0.
+He ejecutado poe install para preparar el entorno y después poe check para comprobar la sintaxis de los fuentes. Mediante echo $? he comprobado que la tarea ha terminado correctamente al obtener un código de salida 0.
 
-[Comprobación de la instalación y la sintaxis](capturas/make-entorno-limpio.png).
+[Comprobación de la instalación y la sintaxis](capturas/poe-entorno-limpio.png).
 
 #### Comprobación con un error de sintaxis
-Para comprobar que la tarea detecta los errores he creado un fichero temporal con un error de sintaxis dentro de gestion_contenedores. Al ejecutar make check se muestra el error y obtengo un código de salida distinto de 0.
+Para comprobar que la tarea detecta los errores he creado un fichero temporal con un error de sintaxis dentro de gestion_contenedores. Al ejecutar poe check se muestra el error y obtengo un código de salida distinto de 0.
 
-[Comprobación con un error de sintaxis](capturas/make-check-error.png).
+[Comprobación con un error de sintaxis](capturas/poe-check-error.png).
 
 #### Comprobación después de eliminar el error
-He eliminado el fichero temporal y he vuelto a ejecutar make check. En este caso vuelvo a obtener un código de salida 0.
+He eliminado el fichero temporal y he vuelto a ejecutar poe check. En este caso vuelvo a obtener un código de salida 0.
 
-[Comprobación después de eliminar el error](capturas/make-check-recuperado.png).
+[Comprobación después de eliminar el error](capturas/poe-check-recuperado.png).
