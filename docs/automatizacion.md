@@ -98,6 +98,10 @@ Permite gestionar entornos de Python y definir tareas asociadas a ellos.
 #### Pixi
 Permite gestionar dependencias y ejecutar tareas dentro de los entornos que prepara.
 
+#### Taskipy
+Taskipy permite definir las tareas del proyecto dentro de pyproject.toml. Al igual que con Poe the Poet he utilizado uv para instalarlo y he desactivado la caché para que no reutilice paquetes descargados anteriormente.
+[Documentación oficial](https://pypi.org/project/taskipy/).
+
 ### Tiempo de instalación de los gestores de tareas
 
 | Gestor | Versión | Tiempo de instalación | Captura |
@@ -107,6 +111,7 @@ Permite gestionar dependencias y ejecutar tareas dentro de los entornos que prep
 | Hatch | 1.18.2 | 0,918 s | [Prueba](capturas/hatch-instalacion.png) |
 | Pixi | 0.86.0 | 2,674 s | [Prueba](capturas/pixi-instalacion.png) |
 | Poe the Poet | 0.49.0 | 0,519 s | [Prueba](capturas/poe-instalacion.png) |
+| Taskipy | 1.14.1 | 1,349 s | [Prueba](capturas/taskipy-instalacion.png) |
 
 ### Tiempo de ejecución de la tarea check
 
