@@ -73,6 +73,7 @@ Por los resultados obtenidos, me decantaría por uv. Pero antes de tomar una dec
 ### Criterios de elección
 - Tiempo de instalación del gestor, por el mismo motivo que en los gestores de dependencias ya que puede ser necesario instalarlo desde cero en los siguientes objetivos.
 - Tiempo que añade el gestor al comprobar la sintaxis del código, porque es una tarea que voy a realizar cada vez que haga cambios en mi proyecto.
+- Posibilidad de aprovechar el fichero pyproject.toml que utilizo para gestionar las dependencias del proyecto para que pueda mantener la configuración de las dependencias y las tareas en un mismo fichero.
 
 ### ¿Cómo realizo las pruebas?
 Para medir el tiempo de instalación utilizo el mismo procedimiento que con los gestores de dependencias. En el caso de PDM, Hatch y Pixi voya coger las mediciones que ya he realizado anteriormente.
@@ -84,6 +85,7 @@ Al igual que en las pruebas anteriores utilizaré Hyperfine con 3 ejecuciones de
 #### GNU Make
 Necesita otra herramienta para gestionar las dependencias de Python.
 Como ya tengo Make instalado en Ubuntu, he descargado el paquete mediante apt y lo he descomprimido en una carpeta dentro de mi directorio de usuario. Así puedo medir cuánto tarda en descargarse y extraerse sin modificar la instalación que ya tengo y aprovechando las bibliotecas que tiene instaladas Ubuntu.
+Aunque GNU Make ha obtenido buenos resultados en las pruebas necesita un fichero propio para definir las tareas como yo ya utilizo pyproject.toml para gestionar las dependencias del proyecto, me interesa aprovecharlo también para definir las tareas y evitar mantener otro fichero de configuración para la automatización.
 
 #### Poe the Poet
 Poe the Poet permite definir las tareas dentro de pyproject.toml y trabajar conjuntamnete con uv.
