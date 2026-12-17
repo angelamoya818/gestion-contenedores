@@ -35,58 +35,21 @@ La planificación se ha realizado a partir de los usuarios del proyecto, sus nec
 
 ## Automatización del proyecto
 
-Para gestionar las dependencias utilizo uv y para automatizar las tareas del proyecto utilizo GNU Make.
-La comparación de las herramientas y los motivos por los que las he elegido se encuentran en [Automatización del proyecto](docs/automatizacion.md).
+Para gestionar las dependencias utilizo [uv](https://docs.astral.sh/uv/) y para ejecutar las tareas utilizo [Poe the Poet](https://poethepoet.natn.io/).
 
-### Requisitos
+Para instalar las herramientas:
 
-- Python 3.14.
-- [uv](https://docs.astral.sh/uv/getting-started/installation/).
-- [GNU Make](https://www.gnu.org/software/make/).
-
-### Instalación de las herramientas
-
-Para instalar uv en Linux utilizo su instalador oficial:
-```bash
 curl -LsSf https://astral.sh/uv/install.sh | sh
-```
-
-Para que esté disponible en la termnial:
-```bash
 export PATH="$HOME/.local/bin:$PATH"
-```
+uv tool install poethepoet==0.49.0
 
-Si GNU Make no está instalado, en Ubuntu se puede descargar y extraer en el directorio del usuario:
-```bash
-mkdir -p "$HOME/.local/bin"
-directorio=$(mktemp -d)
-(
-    cd "$directorio" &&
-    apt download make &&
-    dpkg-deb -x make_*.deb . &&
-    install -m 755 usr/bin/make "$HOME/.local/bin/make"
-)
-```
 
-Para comprobar que ambas herramientas están disponibles:
-```bash
-uv --version
-make --version
-```
+Para preparar el entorno e instalar las dependencias:
 
-### Instalación de dependencias
+poe install
 
-Desde la raíz ejecuto:
-```bash
-make install
-```
+Para comprobar la sintaxis de los ficheros Python:
 
-### Comprobación de sintaxis
+poe check
 
-Una vez preparado el entorno, para comprobar la sintaxis de los fuentes ejecuto:
-```bash
-make check
-```
-
-Esta tarea utiliza el módulo py_compile de Python para comprobar la sintaxis de los ficheros de gestion_contenedores sin ejecutar las pruebas del proyecto.
-Si encuentra algún error de sintaxis, muestra el fichero y la línea en la que se encuentra el error.
+La elección de las herramientas está explicada en el [documento de automatización](docs/automatizacion.md).
