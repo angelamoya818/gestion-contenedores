@@ -116,10 +116,12 @@ Taskipy permite definir las tareas del proyecto dentro de pyproject.toml. Al igu
 ### Tiempo de ejecución de la tarea check
 
 He comprobado cuánto tarda Python en comprobar la sintaxis de los fuentes de mi proyecto sin utilizar ningún gestor de tareas. Utilizo este tiempo como referencia para calcular cuánto tiempo añade cada gestor.
+Antes de realizar las pruebas con los gestores de tareas he medido cuánto tarda Python en comprobar la sintaxis de los fuentes de mi proyecto directamente obteniendo un tiempo medio de 34,5 ms.
+[Comprobación de sintaxis sin gestor de tareas](capturas/check-sin-gestor.png).
+En la columna tiempo añadido resto estos 34,5 ms al tiempo medio de ejecución de cada gestor. De esta forma puedo comprobar cuánto tiempo adicional supone utilizar cada herramienta porque  el tiempo que tarda Python en comprobar la sintaxis lo tendría igualmente.
 
 | Gestor | Tiempo medio | Desviación típica | Tiempo añadido | Captura |
 | --- | ---: | ---: | ---: | --- |
-| Sin gestor | 34,5 ms | 2,6 ms | — | [Prueba](capturas/check-sin-gestor.png) |
 | GNU Make | 35,9 ms | 2,5 ms | 1,4 ms | [Prueba](capturas/check-make.png) |
 | Poe the Poet | 95,6 ms | 3,2 ms | 61,1 ms | [Prueba](capturas/check-poe.png) |
 | PDM | 334,7 ms | 24,1 ms | 300,2 ms | [Prueba](capturas/check-pdm.png) |
