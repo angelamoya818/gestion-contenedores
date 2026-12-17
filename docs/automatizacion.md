@@ -125,6 +125,7 @@ He comprobado cuánto tarda Python en comprobar la sintaxis de los fuentes de mi
 | PDM | 334,7 ms | 24,1 ms | 300,2 ms | [Prueba](capturas/check-pdm.png) |
 | Hatch | 148,2 ms | 9,6 ms | 113,7 ms | [Prueba](capturas/check-hatch.png) |
 | Pixi | 154,3 ms | 218,9 ms | 119,8 ms | [Prueba](capturas/check-pixi.png) |
+| Taskipy | 127,3 ms | 9,9 ms | 92,8 ms | [Prueba](capturas/check-taskipy.png) |
 
 Al igual que con Poetry Hyperfine ha detectado valores atípicos al realizar la prueba con Pixi. He decidido conservar los resultados obtenidos aunque tendré en cuenta la elevada desviación típica a la hora de comparar los tiempos.
 
